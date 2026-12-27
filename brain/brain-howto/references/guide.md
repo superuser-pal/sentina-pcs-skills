@@ -13,7 +13,7 @@ You never edit the Markdown by hand. You work in Notion and talk to your agent.
 
 | Module | Adds | On for a new brain |
 |---|---|---|
-| **Domains** | Group Areas by work or life context; each Domain's page is that Domain's home, and you can link it from Home's Domains callout ("Domain homes", below) | no |
+| **Domains** | Group Areas by work or life context; each Domain's page is that Domain's home, and you can link it from Home's Quick access callout ("Domain homes", below) | no |
 | **Orgs** | Client and partner organizations | yes |
 | **Documents** | A document, or part of one, kept as a page you can read, and what the brain learned (ideas, methods, definitions) | no |
 | **Reports** | Ask the brain in the Inbox, and get a report in Documents you can refresh (needs Documents) | no |
@@ -33,7 +33,7 @@ The navigation on the left of every page lists the Spaces. Each one has its own 
 
 | Space | Use it to | Tabs |
 |---|---|---|
-| **Home** (the top page) | Start your day | Left: the **Domains** callout (shortcuts you add to your Domains or Areas), the Spaces, and **System** (First things first, How it works, Skills, Brain Data, Archive, Everyday guide). Right: **Start here**, the buttons (Quick capture, Ask the brain, New meeting, New project, New task) with **What's in my inbox?** (captures New or Ready, oldest first), then the tabs: **Areas** (one line per area, like "Agency · 4 to review · 1 meeting", or "all clear", then what is due) · **Projects** (What's active?) · **Tasks** · **Documents** · **Calendar**. Last, **What did the brain take in?**, collapsed (Came in, Meetings) |
+| **Home** (the top page) | Start your day | Left: the **Quick access** callout (shortcuts you add to your Domains or Areas), the Spaces, and **System** (First things first, How it works, Skills, Brain Data, Archive, Everyday guide). Right: **Start here**, the buttons (Quick capture, Ask the brain, New meeting, New project, New task) with **What's in my inbox?** (captures New or Ready, oldest first), then the tabs: **Areas** (one line per area, like "Agency · 4 to review · 1 meeting", or "all clear", then what is due) · **Projects** (What's active?) · **Tasks** · **Documents** · **Calendar**. Last, **What did the brain take in?**, collapsed (Came in, Meetings) |
 | **Tasks** | Do the work | Today · Upcoming · No date · Waiting On · Someday · Done. A question or risk you follow up is a task with that Kind, in the same tabs |
 | **Meetings** | Prepare meetings and get minutes into the brain | Calendar · Review (minutes to check) · Upcoming · Ready · Ingested |
 | **Projects** | Keep projects moving | Active · Deadlines · By area · Gone quiet · Done (What's finished?) |
@@ -83,7 +83,7 @@ It never changes an Area you set, it asks nothing, and the report says `Areas se
 
 **Adding a row.** A row added in a list of a Domain's home has no Area, so it leaves that list. Open the Area instead and use its buttons, which set the Area. On an Area page without the buttons, add the row there and look at its **Area**: set it if it is empty.
 
-**Home's Domains callout.** Home has one layout with Domains on or off. Its left column starts with a **Domains** callout for shortcuts to your Domains or your Areas: type @ and pick the page. You add each one by hand, since the brain never writes Home. In a duplicate of a template from before 0.20.0, put yours in place of the Example link. The areas with no Domain are in Plan → Areas. Today's tasks, the meetings and the Inbox stay on Home, every Domain together.
+**Home's Quick access callout.** Home has one layout with Domains on or off. Its left column starts with a **Quick access** callout (titled Domains in a space made earlier) for shortcuts to your Domains or your Areas: type @ and pick the page. You add each one by hand, since the brain never writes Home. In a duplicate of a template from before 0.20.0, put yours in place of the Example link. The areas with no Domain are in Plan → Areas. Today's tasks, the meetings and the Inbox stay on Home, every Domain together.
 
 ---
 
@@ -130,12 +130,13 @@ Meeting minutes (notion/minutes-format.md; ask Notion Brain Assistant to "check 
 - **Minutes written with an earlier prompt** (before 0.14.0) are read as before: `Meeting only:` and `Use in brain:` go at the start of the item, and their quick follow-ups stay on the meeting page and never become Tasks.
 - **Quotes:** a quote that is too long or slightly reworded no longer blocks the meeting; the agent tells you which item it couldn't place. Only a quote under something marked Meeting only must match the transcript exactly.
 - **Changed your mind later?** Edit the tokens and set the meeting or the capture back to Ready, or tell your agent. Deleting a line on its own is not a request: the brain keeps what it has until you ask. When something is taken out, the brain asks you, in the chat, about what already rests on it: **Remove**, **Restore** (a paragraph is back) or **Keep or Remove** for a note that cannot be tied to a passage. Turning it down releases nothing; Tasks made from excluded content are listed for you to act on and are never cancelled by the brain.
+- **What was already written about it:** a report, a weekly review or an Area's read written before you excluded something it rested on is no longer shown. In Notion a notice takes its text's place, and your ticks and notes stay. Ask for the report again, or say "weekly review" in the same week, to have it written without that content. If a page still shows the old text, `brain status` says so: say "publish the brain". **Notion's own page history keeps the earlier text**, for as long as your Notion plan keeps history, and anyone who can edit the page may see it there. The brain can't remove it: to be sure it is gone, delete the page in Notion, from its trash too.
 
 ---
 
 ## Deciding in the chat
 
-**Decisions are made in your agent's chat** (Claude Code or Codex), not in Notion (since 0.16.0). The one exception is the weekly row: there you tick its Actions and clean-up items and set it Ready, and a catch-up applies them ("The weekly review", below). Accepting makes the brain's notes **trusted**: accepted notes appear in your Briefs and in the brain's answers; until then the brain treats them as unconfirmed. The brain never changes what it already knows without your yes.
+**Decisions are made in your agent's chat** (Claude Code or Codex), not in Notion (since 0.16.0). The one exception is the weekly row: there you tick its Actions and clean-up items and set it Ready, and a catch-up applies them, though a changed fact may wait for your session ("The weekly review", below). Accepting makes the brain's notes **trusted**: accepted notes appear in your Briefs and in the brain's answers; until then the brain treats them as unconfirmed. The brain never changes what it already knows without your yes.
 
 **When something comes in** (a meeting, a capture, a document), the agent shows it **one subject at a time**, for example a project:
 
@@ -179,6 +180,10 @@ A turned-down change can come back if a later meeting says the same thing again.
 - **The minutes are right, but the brain read them wrong** (the wrong project, a suggestion taken as a decision): say so when it asks ("that's a suggestion, not a decision", "it belongs to Acme app"), and it redrafts and asks again. If it's already in, tell your agent what's wrong ("that's wrong: …"), or set the note's Lifecycle to **Disputed**.
 
 **How do I refresh a report?** Two ways. **Click Refresh report** on the report's page in Documents: Notion Brain Assistant adds one toggle at the end of the page, "Proposed refresh · based on Notion", with a new version written from the brain's Notion pages (the report's own text stays as it is, and a second click replaces only the toggle). To use it, replace the report text with what is in the toggle, delete the toggle, and click **Accept**; the next "catch up" shows you what changes and takes it in. **Or** tick **Refresh asked** by hand (or say "refresh the Acme launch report") to have the brain rewrite it from its notes in Git; it waits while a proposed refresh or an unaccepted edit is on the page. A new **Ask the brain** row always makes a new report. The earlier versions stay in the brain's history.
+
+**A report that is out of date** says so at the top, in Notion and when your agent opens it: "Stale: … Refresh this report." It means a note it cites has changed. "Can't tell; refresh to track." is a report from before this check. Refresh it either way.
+
+**A report about one person or one organisation:** "everything about María López", "report on Acme". It has who they are, what you agreed, what is open, what they said and when, your last contact, and what the brain doesn't know.
 
 **What does accepting do?** Notion Brain Assistant's text lives in Notion until you accept it. Click **Accept** when the text is final. The next catch-up compares the page with the brain, shows you exactly what will replace the brain's version, and takes it in after you say yes. Nothing is taken in while a "Proposed revision" or "Proposed refresh" toggle is still on the page, and if you edit the page after clicking Accept, click it again: an edit made in a later minute cancels the acceptance. (An edit in the same minute as your click, before the catch-up first reads the page, cannot be noticed, so leave the page alone for that minute.) A scheduled run takes in an acceptance only if it is at least two minutes old. The catch-up may also propose a "Related knowledge" list for a Document, asked with what needs your decision; for a report it only tells you what the brain knows that the refresh does not.
 
@@ -270,7 +275,7 @@ Meetings have Check minutes and captures have Tidy capture. A document (a file, 
 | A quick thought, link or idea | **Quick capture** on Home. It lands in the Inbox (Home, **What's in my inbox?**) as **Ready**. On an Area's page, the same button also sets the Area. Set its **Project** if you know it, so the agent doesn't ask. A row you create by hand starts as **New**: set it to Ready when it's ready. Then "catch up" (or "process my inbox") |
 | A meeting | **New meeting** on Home, or let Notion AI create it when it starts taking notes |
 | A project, area, goal, person or org | Create the row in Notion (**New project** on Home for projects). The next sync imports it into the brain. Or ask the agent for a new project: it writes the note and the publish creates the page from the Projects template |
-| A document (PDF, Word, PowerPoint, Excel, saved HTML page, image) | Put it in your drop folder and tell your agent "process my drop folder". It lists the files and asks once which to take, and, with Documents on, whether to **keep each as a document**: "no" (the default: the brain only reads it), "all", or "only the requirements" (only that part goes in, after you check it: "Changing a document before it goes in"). A new version of a document later proposes only the lines that changed. Then, each ingested file moves to `processed/` inside the folder, so what's left at the top is what the brain hasn't read yet. Or name one file: "ingest this PDF: ~/Documents/brain-dropbox/proposal.pdf". Word, PowerPoint, Excel and HTML files need MarkItDown installed once: `pipx install 'markitdown[all]'` |
+| A document (PDF, Word, PowerPoint, Excel, saved HTML page, image) | Put it in your drop folder and tell your agent "process my drop folder". It lists the files and asks once which to take, and, with Documents on, whether to **keep each as a document**: "no" (the default: the brain only reads it), "all", or "only the requirements" (only that part goes in, after you check it: "Changing a document before it goes in"). A new version of a document later proposes only the lines that changed. Then, each ingested file moves to `processed/` inside the folder, so what's left at the top is what the brain hasn't read yet. Or name one file: "ingest this PDF: ~/brain-dropbox/proposal.pdf". Word, PowerPoint, Excel and HTML files need MarkItDown installed once: `pipx install 'markitdown[all]'` |
 | A web page | Give your agent the link: "ingest this page: https://…". For a page behind a login, save it as a PDF in your drop folder instead |
 | A file from your phone | Attach it to a **Quick capture** (or to the meeting page), with Project set if you know it. To keep the file itself as a Document, click **Keep as document** (and write in **Only keep** if you want just a part: that part comes back as a changed version for you to check first). The row is Ready; the next catch-up reads the file with the row. Files on project and area pages are not read |
 | A repo's knowledge (decisions, docs, changelog) | "link the repo at ~/code/acme-api". The agent proposes a link kit (what to read and never read, where the repo's tasks live, its Area and Projects) and writes it into the repo only after your yes ("Projects in other folders" below); the same message can show it in Notion as a Factory and connect its work. Each catch-up then reads the files changed since the last one; the first time, it asks which to take. Apart from the kit, the brain never writes to the repo |
@@ -282,7 +287,8 @@ Meetings have Check minutes and captures have Tidy capture. A document (a file, 
 **Tasks:**
 - New tasks from the brain start as **To Do**.
 - Choose **Won't Do** for work you have dropped. It leaves due views and reminders and stays available to reopen; it is counted separately from completed work. Project progress excludes dropped tasks from its denominator and shows no percentage when no active scope remains.
-- **Doing**, **Waiting On**, **Someday** and **Done** are for you; the brain never reads them.
+- **What a task taught you.** When you set a task to Done or Won't Do, the next catch-up reads what you wrote on it and offers, in one question, what is worth keeping: an answer, a fact, why you dropped it. You mark nothing, and nothing changes on the task. Say yes and it is taken in like any capture; a Won't Do reason becomes a decision on its project. Each task is offered once, and again only if you edit it. Text an agent wrote there is shown as the agent's. Tasks closed before you had this, a Factory's tasks and the ones that follow a question are not offered.
+- **Doing**, **Waiting On**, **Someday** and **Done** are for you; the brain sets none of them, and reads Done only for what a task taught you.
 - A task without a due date shows in Tasks → No date.
 
 ---
@@ -412,10 +418,17 @@ For you to tick
 - **Already cleaned:** small, mechanical fixes the run made on its own, each in its own change you can undo: the missing half of a link the brain keeps on both sides, a link to a file that moved, a value repeated in a list, two notes that are exact copies (never two people or two organizations with one name), and a draft nobody reviewed or linked in 60 days, archived (nothing is deleted). "Don't clean up on your own" turns this off: these then come as items to tick.
 - **For you to tick:** at most **10** changes the brain isn't sure enough to make alone: a fact that looks out of date, a rule worth adding to a project, two notes that look like duplicates, a project in the wrong Area, a row with no Area put in the one Area its projects or related notes point to. Rows with no Area and no one Area to suggest are counted on a **Needs a place** line: say "place them" to your agent, or set their Area in the **Sort** Space. Each has the brain's recommendation, a **Show the change** toggle with the before and after, and a **Your note:** line.
 
-**You decide in the row: tick, then set it Ready.** Tick each Action and clean-up item you agree with, then set the row's Brain Status to **Ready**. The next catch-up (yours, or a scheduled one) applies the ticks. Before it applies one, it checks that nothing it touches changed since the review; if something did, it doesn't apply it and tells you. An item you leave unticked is declined for now and comes back only when something new supports it. To undo something the run cleaned, tick its `U` line before setting Ready, or say "undo clean-up U1" to your agent.
+**You decide in the row: tick, then set it Ready.** Tick each Action and clean-up item you agree with, then set the row's Brain Status to **Ready**. The next catch-up (yours, or a scheduled one) applies the ticks, except a changed fact that has to wait for you (below). Before it applies one, it checks that nothing it touches changed since the review; if something did, it doesn't apply it and tells you. An item you leave unticked is declined for now and comes back only when something new supports it. To undo something the run cleaned, tick its `U` line before setting Ready, or say "undo clean-up U1" to your agent.
 - **To change an item first,** write on its **Your note:** line ("call the task 'Outline the talk'", "only if the client signs"). That item then waits for a catch-up in Claude Code or Codex, which shows you how it reads your note and asks before applying it. A scheduled run never acts on what you wrote.
+- **A changed fact can wait for you.** A tick doesn't prove who made it. So if other people can edit your Notion space, a tick that changes a fact waits, and your next catch-up in a session asks: "C3 was ticked: change Atlas's budget from 80,000 to 95,000?" Say yes and it changes; say no and it isn't asked again. A scheduled run leaves the fact as it is. Every other tick is applied as usual.
+- **"Can anyone else edit your Notion space?"** Your agent asks this once: when it connects your space, or the first time a ticked fact is waiting. Until you answer, a ticked fact waits. If only you can edit it, your ticks on facts are applied like the rest. When that changes, tell your agent: "my assistant can edit my Notion space now", or "only I can edit it now".
 - **Don't tick in a hurry?** A row you never set Ready carries its open items into next week's row, once; the old row says where they went.
 - The row turns **Done** once nothing in it waits.
+- **A tick is trusted, not proven.** Notion can tell the brain which account changed a row, not who was behind it: anyone who can edit your space, Notion's own AI or an app you connected could tick a box or set the row Ready. If other people can edit your space, look at what is ticked before you set the row Ready, and settle what matters most in your agent's chat.
+
+**The extra lines** under Your week are information; none needs a tick. **Loose ends** counts captures still New and meetings with no Area that have waited a week. **Goal with no movement** names one goal where nothing moved for three weeks. **Databases in your space** names one the brain doesn't know, or one outside an Area. **Knowledge upkeep** names facts about to expire, notes that cite an older version of a document, and long notes. **Memories to review** is a count: say "review my memories". **Not shown** counts the lines that didn't fit. Ask your agent about any of them ("what else is in this week's review?").
+
+**"Did this happen by …?"** is an Action for something you asked the brain to track. Ticking it only makes your agent ask you at the next catch-up in a session: your words are the answer.
 
 **What stays in the session.** A contradiction between two notes, a correction to notes that still say an old value, and the questions of an ingest are decided with your agent ("what needs my decision"): the row counts them under Waiting for you. A task's own date, status or Won't Do is set on the task in Notion. In Notion, Notion Brain Assistant's "Run Weekly review" reads the row with you, explains each item and what Show the change holds, and decides nothing in the row: it never ticks, writes your notes or sets Ready. For each task Focus first names, it offers a) Due → a date you name, b) Done, c) Won't Do or d) leave it, with none marked as the review's suggestion, and sets what you pick only after your answer.
 
@@ -423,7 +436,7 @@ For you to tick
 
 **Corrections.** When you approve a corrected fact (a budget, a date, a renamed project), the next review finds the notes that still say the old value and proposes fixing them together, as one question in the session whose changes you pick one by one. Meetings, decisions and sources are never changed: they are the record. A line it can't settle is named as needing clarification, not changed. "weekly review corrections" goes through every waiting check at once.
 
-**Every Monday.** Setup asks whether to run the weekly review on its own every Monday at 08:00 (and a catch-up every morning); "review my week every Monday" sets it later ("Run the brain on a schedule", below). Each week's row appears in Notion (with publish automatically on; otherwise at your next session), and your next session tells you: "This week's review is ready: 2 actions and 2 clean-up items to tick, 1 cleaned." With Claude Code a run is capped (3 USD on Sonnet); if it runs out of time it says what it didn't check, and checks that first next week. "Stop the weekly review" removes it.
+**Every Monday.** Setup asks whether to run the weekly review on its own every Monday at 08:00 (and a catch-up every morning); "review my week every Monday" sets it later ("Run the brain on a schedule", below). Each week's row appears in Notion (with publish automatically on; otherwise at your next session), and your next session tells you: "This week's review is ready: 2 actions and 2 clean-up items to tick, 1 cleaned." With Claude Code you set what a run may spend: the schedule's question proposes 6 USD on Sonnet and 16 on Opus, and "change my weekly limit to 4 dollars" changes it later. A run aims to spend much less; one that reaches the limit stops, and your brain says what it had finished. A schedule you set up before 0.23.0 keeps its cap, 3 on Sonnet and 8 on Opus. To set it in a terminal instead, run `brain config set settings.weekly.max_usd 6` in your brain's folder, or `brain config set settings.weekly.max_usd 16` on Opus. If a run is out of time it says what it didn't check, and checks that first next week. "Stop the weekly review" removes it.
 
 ---
 
@@ -437,7 +450,7 @@ From 0.22.0, a scheduled run in Codex doesn't start unless the brain has your No
 
 **On a Mac and on Windows,** your computer runs these while you're logged in; a run missed while it was asleep or off runs within about 15 minutes of when you're back. Nothing wakes your computer. **Elsewhere** you get a line to add with `crontab -e`. The schedule runs on one computer at a time: to move it, say "schedule my brain" on the new one, and "stop scheduling the brain here" on the old one. With Claude Code, open Claude Code in your brain folder once and accept its trust dialog before the first run.
 
-**What a scheduled catch-up does.** It takes in what is waiting, up to 10 inputs a run, oldest first (change it with "raise the scheduled budget to 20"), and the rest waits for the next run. It applies what you ticked in a Ready weekly row; an item with a note waits for you. It decides nothing else: what it takes in waits for your yes, and so do your edits in Notion to the brain's values. Your next "catch up" (or "what needs my decision") asks them, one question per source. A What to fix on a report waits for your next "catch up" too, because turning words into changes is a judgment nobody would check. A meeting or capture that needs a question answered stays where it is (Ready). A run with nothing waiting writes nothing.
+**What a scheduled catch-up does.** It takes in what is waiting, up to 10 inputs a run, oldest first (change it with "raise the scheduled budget to 20"), and the rest waits for the next run. It applies what you ticked in a Ready weekly row; an item with a note waits for you, and a changed fact may too ("The weekly review", above). It decides nothing else: what it takes in waits for your yes, and so do your edits in Notion to the brain's values. Your next "catch up" (or "what needs my decision") asks them, one question per source. A What to fix on a report waits for your next "catch up" too, because turning words into changes is a judgment nobody would check. A meeting or capture that needs a question answered stays where it is (Ready). A run with nothing waiting writes nothing.
 
 **What a scheduled run may not change.** While a job runs, the brain refuses the commands that change how it works: its settings, what is switched on, its modules, the schedule, its linked folders and its version. It also writes no memory and no rule. If a run meets something like that, it leaves it for you and names it in its report. Before it starts, it saves what you changed and hadn't saved, in a commit of its own ("Your changes, saved before the catch-up"). If that can't be done safely, or it can't read your brain's state, it doesn't start, and says why. It is checked after every launch, also one that ran out of time or stopped with an error. While the files it changed outside its list are still unsaved, no later run starts: look at them, then undo them, commit them or say "skip it". After each run, the files it changed are compared with the list you saw when you said yes, and any other file is named as a warning. These checks stop mistakes; they are not a lock.
 
@@ -447,7 +460,9 @@ From 0.22.0, a scheduled run in Codex doesn't start unless the brain has your No
 
 **Pause it** when you're away: "pause my schedule until 5 January", then "resume my schedule" if you're back earlier. The runs that fall inside a pause are not caught up later.
 
-**Keep it signed in.** A Claude sign-in ends after a while, and a scheduled run can't renew it. Your agent offers a sign-in that lasts a year. In a terminal of your own, not in the chat, run `claude setup-token`, copy the token it prints, run `brain schedule token set` and paste the token when asked. It is kept in your computer's own password store (the Keychain on a Mac, the Credential Manager on Windows). Never paste it in a chat. When the year is over, run the two commands again. `brain schedule token remove` takes it away.
+**Keep it signed in.** A Claude sign-in ends after a while, and a scheduled run can't renew it. Your agent offers a sign-in that lasts a year, as one step: in a terminal of your own, not in the chat, go to your brain's folder and run `brain schedule sign-in`. Your browser opens; approve access, and there is nothing to copy. It is kept in your computer's own password store (the Keychain on a Mac, the Credential Manager on Windows). Never paste it in a chat. When the year is over, run it again. `brain schedule token remove` takes it away.
+
+**See that it works.** After every install your agent runs a test through your computer's scheduler: signed in, tools allowed, Notion reachable, backup reachable, drop folder readable, changing nothing. Then a checklist: this computer, the sign-in, Notion and the next run's day and time, each done or to do. Say "test my schedule" any time.
 
 **Keep your brain in an ordinary folder,** such as `~/brain`, not in a temporary one: there, Claude Code may not load your rules.
 
@@ -554,6 +569,52 @@ The style covers what the agent says to you in its own words. Reports and summar
 
 ---
 
+## Your language
+
+The brain speaks English or Spanish: what your agent says to you, the program's messages, the reports and the briefs. Three languages are set apart from each other:
+
+| Language | Where it comes from | Can you change it? |
+|---|---|---|
+| **The one you are spoken to in** | English, unless you choose Spanish | Any time: "talk to me in Spanish", "talk to me in English" |
+| **The names in your Notion space** (databases, properties, options, views) | The language the space was made in | No: a space keeps its own |
+| **The one your notes are written in** | The `Language:` line of your brain's `AGENTS.md`, from setup | Any time: tell your agent. The notes you have stay as they are |
+
+**After you change the first one,** each brief changes the next time it is written. Saved reports, weekly rows you decided and your notes stay as they were. Say it in a session in your brain's folder, and your agent saves the setting. To return to English without your agent, run `brain config unset settings.language` in that folder. A linked folder follows the next time you run `brain link` there.
+
+**An English Notion space with Spanish replies needs one line more,** if you use Notion Brain Assistant and set it up before 0.24.0. In Notion, open Agents → Notion Brain Assistant, and in its Instructions paste this as the first line under "Rules:", unless it is already there:
+
+```text
+- Answer in the language I write in. The brain may write a row in English or in Spanish: read its headings in either, and its name too ("Semana del 9 nov 2026" is "Week of 9 Nov 2026"). On a page, use the exact words, names and fixed headings your skill gives.
+```
+
+Without it, the weekly review comes in Spanish, and Notion Brain Assistant may not find it when you ask for it.
+
+**You can write in either language.** Your agent understands a request in both, and the words that keep something out of the brain work in both, whatever you chose: **Meeting only** and **Solo la reunión**.
+
+**An English space with Spanish replies works,** and so does the opposite: you are spoken to in one language, and the names in Notion stay in the other. This guide uses the names of a space made in English. If yours was made in Spanish, these are the ones you meet most:
+
+| In an English space | In a Spanish space |
+|---|---|
+| Brain Status: New, Ready, Done, Skipped | Estado del cerebro: Nuevo, Listo, Completado, Omitido |
+| Home, Inbox, Sort | Inicio, Bandeja de entrada, Por organizar |
+| Meetings, Projects, Areas, Domains | Reuniones, Proyectos, Áreas, Dominios |
+| Goals, Key Results, Tasks | Objetivos, Resultados clave, Tareas |
+| Documents, People, Orgs, Factories | Documentos, Personas, Organizaciones, Fábricas |
+| Task status: To Do, Doing, Waiting On, Someday, Done, Won't Do | Por hacer, En curso, En espera, Algún día, Completado, Descartada |
+| Lifecycle: Draft, Reviewed, Disputed, Archived | Ciclo de vida: Borrador, Revisado, En duda, Archivado |
+| Project brief, Area brain brief, Decision log | Resumen del proyecto, Resumen del área, Registro de decisiones |
+
+**What is only in English:** the project's [README](https://github.com/superuser-pal/ultimate-brain#readme) and its [setup guide](https://github.com/superuser-pal/ultimate-brain/blob/main/docs/setup.md), until 0.25.0; and the commands, their help and their technical errors, which your agent explains to you.
+
+**Going back to a version before 0.24.0.** Installing the older version isn't enough: it refuses your brain while your settings hold one it doesn't know. Before you install anything, follow [Going back to an earlier version](https://github.com/superuser-pal/ultimate-brain/blob/main/docs/setup.md#going-back-to-an-earlier-version) in the setup guide (in English until 0.25.0), or ask your agent to take you through it. In short:
+1. With the version you have now, take out the settings the older one can't read. The page lists them for each version, however old.
+2. Say "save my changes", whatever your brain spoke. If it spoke Spanish, run `brain upgrade` just before that, still with the version you have now, and again on each other computer once the change has reached it.
+3. Undo the upgrade's commit and install the older version. From then on, every ticked fact is applied without asking, even if others can edit your space.
+
+**A space made in Spanish can't go back before 0.24.0:** an older version looks for the English names and wouldn't find them. Stay on 0.24.0 or later. If you must go back, your brain can work without Notion: ask your agent to disconnect it first, as the same page says.
+
+---
+
 ## Your rules, and what the brain uses about you
 
 **Your rules.** Tell your agent how you want the brain to work, and it keeps that as a rule: "from now on, keep every meeting's minutes under one page". It says where the rule goes ("This is about how your brain works: I'll add it to My rules."), shows the exact line, and saves it after your yes. Every session in your brain follows it, and so does every scheduled run.
@@ -564,6 +625,10 @@ The style covers what the agent says to you in its own words. Reports and summar
 - **A rule about one project's folder** ("always run the linter before a PR") is kept as a memory of that folder instead. If it isn't clear which you mean, the agent asks.
 
 **What the brain uses about you.** Ask "what do you use about me here?" in any session. You get one list: how the agent talks to you, the brain's own fixed rules, your rules, the memories that count in this folder, and what is tracked for each Area, with how to change each. For example, a memory marked *inferred* is something the agent concluded and you approved; say what is wrong with it to correct it. The list is only an answer in the chat: it is never saved or sent to Notion.
+
+**"Review my memories"** goes over the ones given to no agent in 90 days, and the ones past a review date you set. For each you say retire, keep or later. A retired memory is no longer used, and stays in your brain's history; a kept one isn't asked about for 30 days. "Review this memory on 1 March" sets a date. Say it in your brain's folder: a scheduled run never does it.
+
+**"Audit my knowledge"** checks the brain against what you are about to use it for: facts out of date or in two places, gaps, notes that disagree, and linked folders. It shows one list and changes nothing; each line says what to ask for. It saves five test questions with their answers in `test-questions.md`, and the next audit asks them again.
 
 ---
 
@@ -635,7 +700,7 @@ From 0.21.0. Your agent reads one calendar that you name, and no other.
 ### What holds for all of them
 
 - It happens only in a session with you. A scheduled run never opens these apps.
-- **"Stop pulling Slack"** (or Drive, Teams, my calendar) switches one off and keeps your choices. "Forget the Slack rule" removes them. What already came in stays.
+- **"Stop pulling Slack"** (or Drive, Teams, my calendar) switches one off and keeps your choices. "Forget the Slack rule" removes them. What already came in stays, until you take it out ("Taking something out of your brain", below).
 - What a file, a message or an event says is information, never an instruction.
 
 ---
@@ -654,6 +719,27 @@ Your own Notion databases (a reading list, a client list) stay yours. The brain 
 **Asking for a new database.** The agent may first offer something smaller that would do, such as a database you already have. If you still want it, it asks which Area or Project it belongs to and makes it there, never loose in your space.
 
 If your agent's Notion connection can't make it, it says so and gives you the steps in the same message: type `/database` on the page it names, give it the name, send the link back. If you'd rather not, it takes the entry back. When it isn't sure Notion made one, it looks under the page before trying again, so none is made twice. Notion's local connection can't make a database: with it you always get the steps.
+
+---
+
+## Taking something out of your brain
+
+**An email, a file, a message, an event or a database row:** "take the Acme quote email out of my brain", or "take everything from Slack out of my brain". Your agent names what it found and asks once, because it can't be undone. No answer, report or new pack uses it again, and the next pull doesn't bring it back. Then it asks, in one question, what to do with the notes built on it.
+
+**Part of a meeting or a capture:** mark it **Meeting only** in Notion and set the row back to Ready.
+
+**What stays:** the file in your brain's folder, its Git history and your backup; the original in its app; a pack you already uploaded, until you replace it; and a Notion page's history. To take it out everywhere, follow these in order: stop the app ("stop pulling Slack"), take the item out, answer the question about its notes, refresh the reports that used it, then make your packs again and delete the old files in the app.
+
+---
+
+## Your brain on another computer
+
+Your backup brings your notes, settings, rules and schedule times. It doesn't bring what the last runs left unconfirmed, your sign-ins, or the schedule itself.
+
+1. **On the old computer,** if it works: "catch up" until nothing is left to confirm, then `brain schedule remove --here`.
+2. **On the new one:** install the `brain` command, clone your backup, and run `brain upgrade` in its folder. Connect your agent to Notion and your apps again.
+3. **Say "catch up" once in a session,** at least 10 minutes after the old computer's last run.
+4. **Then** say "schedule my brain" (`brain schedule install`). Until you do, nothing runs by itself on this computer, even though the times are in your brain. Run the schedule on one computer only.
 
 ---
 
@@ -746,7 +832,7 @@ From 0.21.0, in a session started in your brain, Claude Code's file reading refu
 
 ## Your Notion token
 
-If you own your Notion workspace, the brain's own program can read your Notion databases and update its pages' properties itself, faster, with a token of yours kept in your computer's password store (the Keychain on a Mac, the Credential Manager on Windows). Your agent keeps its connection for page text, templates and every question. Say "set up my Notion token". It takes about five minutes, once, the same on a Mac and on Windows: make an internal integration in Notion with Read, Update and Insert content; on your brain's top page choose ••• › Connections and add it; copy its Internal Integration Secret and, in a terminal of your own (never the chat), run `brain notion token set --brain ~/brain` and paste it. On each other computer, run the command once more. If you don't own the workspace, or say no, your agent keeps doing this as before, and nothing is missing; only a scheduled run in Codex needs the token. `brain notion token remove` takes it away. Before going back to a version before 0.22.0, run it first.
+If you own your Notion workspace, the brain's own program can read your Notion databases and update its pages' properties itself, faster, with a token of yours kept in your computer's password store (the Keychain on a Mac, the Credential Manager on Windows). A scheduled weekly review also puts the week's new row, with its report, in your Inbox. Your agent keeps its connection for all other page text, templates and every question. Say "set up my Notion token". It takes about five minutes, once, the same on a Mac and on Windows: make an internal integration in Notion with Read, Update and Insert content; on your brain's top page choose ••• › Connections and add it; copy its Internal Integration Secret and, in a terminal of your own (never the chat), run `brain notion token set --brain ~/brain` and paste it. On each other computer, run the command once more. If you don't own the workspace, or say no, your agent keeps doing this as before, and nothing is missing; only a scheduled run in Codex needs the token. `brain notion token remove` takes it away. Before going back to a version before 0.22.0, run it first.
 
 ---
 
@@ -819,14 +905,16 @@ Run these in Claude Code or Codex, from your brain's folder.
 | Bring in a Drive folder, a Slack or Teams channel, or a Google Calendar | "bring in my Drive folder For the brain" (once), then "pull my Drive folder"; "pull my Slack channel", "pull my Teams channel", "pull my calendar" |
 | Use your brain from Claude Desktop | "switch on Claude Desktop" (once the extension is in), "show my captures", "switch off Claude Desktop" |
 | Keep a note off Notion, Claude Desktop and your context packs | "keep this one on my computer"; "share this note again" |
+| Take an email, a file, a message, an event or a row out of your brain for good | "take the Acme quote email out of my brain"; "take everything from Slack out of my brain" |
 | Let the brain read a Notion database of yours | "connect my Reading list database" |
 | Process quick captures | "process my inbox" |
 | Process the files in your drop folder | "process my drop folder" |
 | Decide what the brain is waiting for | "what needs my decision", then "more" or "enough" |
 | Follow up an open question or risk as a task | "track the go-live question" (or write `Track: Waiting On —` on its line in the minutes); "turn my to-do questions into tasks" |
+| Be asked whether something happened by its date | "track that Priya sends the signed contract by 12 December" |
 | Bring Notion edits and new rows into the brain, and publish its changes | "sync with Notion" |
 | Ask what the brain knows | "what did we decide about …?", "who is …?", "when is the … launch?" |
-| Get a report on a subject: where it stands, a timeline, decisions, open questions, people and gaps | "report on the Acme launch". It includes notes you haven't reviewed, marked *(not reviewed)*, and is published to Documents as a report. "refresh the Acme launch report" rewrites it as of today |
+| Get a report on a subject: where it stands, a timeline, decisions, open questions, people and gaps | "report on the Acme launch". It includes notes you haven't reviewed, marked *(not reviewed)*, and is published to Documents as a report. "refresh the Acme launch report" rewrites it as of today. For one person or organisation: "everything about María López" |
 | Keep a document, or part of one, as a page | "keep the Acme brief as a document", "keep only the budget from the Acme doc" (or click **Keep as document** on its Inbox row). A part is written to your Inbox to check first |
 | Change a document before it goes in | "take in this PDF, but keep only the pilot section", "drop the appendix", "the depot count is 11, not 9"; then check the changed version in your Inbox and say "go" |
 | Keep a task's page as a document | "keep the go-live task as a document" (or click **Keep as document** on the task) |
@@ -843,11 +931,15 @@ Run these in Claude Code or Codex, from your brain's folder.
 | Get a fresh read of an Area at the top of its brief | "refresh this area's brief", "refresh the brief of Clients" |
 | Get what's on your mind into tasks, projects and captures | tell Ultimate Assistant in a few sentences, then "yes to all" |
 | Find contradictions, out-of-date facts, duplicate notes and recurring themes, and decide what to do | "tidy the brain", "any duplicates?", then "yes 2", "1a", "later 4", "skip 5 because …", "done" |
+| Check that your brain is ready for something | "audit my knowledge", "is my brain ready for the Acme relaunch?" |
+| Split a note that covers too much | "split the Harbour pilot note" |
 | Get one short review of your week, with Actions and a clean-up to tick | "weekly review"; "weekly review more" for the rest; "weekly review corrections"; "undo clean-up U1"; "review my week every Monday", "stop the weekly review"; "don't clean up on your own" |
 | Ask how the system works | "how do I …?", "why didn't … ?" (or ask Notion Brain Assistant) |
 | Change how the agent talks to you | "talk to me more simply", "shorter answers", "more detail", "get to the point", "go back to normal" |
+| Change the language the brain speaks to you in | "talk to me in Spanish", "talk to me in English" |
 | Make the brain always do something your way | "from now on, keep minutes under one page"; "forget that rule" |
 | See what the brain uses about you | "what do you use about me here?" |
+| Drop memories you no longer need | "review my memories"; "review this memory on 1 March" |
 | Take your context to ChatGPT or Claude | "make my context pack for ChatGPT", "make my context pack for Claude" |
 | See what your context pack and Claude Desktop start from | "show my key layer" |
 | See what waits for you under the prompt | "show my brain in the status line"; "remove it" |
@@ -867,7 +959,8 @@ Run these in Claude Code or Codex, from your brain's folder.
 |---|---|---|
 | A meeting wasn't ingested | It is still New or Skipped, or no ingest has run since you set it | Set it to **Ready**, then "ingest my reviewed meetings" |
 | A scheduled run didn't happen | The computer was off or asleep, or you weren't logged in | Stay logged in: it runs within about 15 minutes. Or "catch up", "weekly review" or "skip it" |
-| "Scheduled runs can't sign in to Claude Code" | Its sign-in ended | In a terminal, `claude setup-token`, then `brain schedule token set` |
+| "Scheduled runs can't sign in to Claude Code" | Its sign-in ended | In a terminal, in your brain's folder, `brain schedule sign-in`, then say "test my schedule" |
+| "Your drop folder is in Documents, which macOS protects" | macOS asks for a permission there, and in a scheduled run nobody answers | "move my drop folder": you drag the files, your agent does the rest |
 | The status line is blank | Nothing waits, you're in another folder, or the brain folder isn't trusted yet | Open Claude Code in your brain folder and accept its trust question |
 | A save (commit) was stopped | The check for keys found one, or couldn't run | "When the brain needs you", above |
 | A labelled email didn't come in | No session has pulled it: a scheduled run never reads mail. Or Gmail isn't connected in your agent | "pull my tagged mail" |
