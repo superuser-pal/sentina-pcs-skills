@@ -1,6 +1,6 @@
 ---
 name: brain-sync
-description: Sync the brain with the user's Notion space in both directions. Use when the user says "sync with Notion", "pull my Notion edits", "publish the brain", or after editing pages in Notion. Pulls first (imports rows the user created in Notion, queues their edits to brain-owned values as corrections to ask in the session, refreshes Notion-owned fields like status and priority, and reads the tasks that follow up open questions), then publishes the brain's new and changed notes back to Notion.
+description: Sync the brain with the user's Notion space in both directions. Use when the user says "sync with Notion", "pull my Notion edits", "publish the brain" («publica el cerebro»), or after editing pages in Notion. Pulls first (imports rows the user created in Notion, queues their edits to brain-owned values as corrections to ask in the session, refreshes Notion-owned fields like status and priority, and reads the tasks that follow up open questions), then publishes the brain's new and changed notes back to Notion.
 ---
 
 # Sync with Notion
@@ -11,9 +11,9 @@ Notion is the user's view of the brain. The brain is canonical (Markdown + Git),
 - the **Notion-owned** fields: status, priority, dates, progress, archived, email and so on;
 - *(Tasks)* the **tasks that follow up open questions**, to ask about a finished one (0101 §6).
 
-Then it publishes what the brain changed, behind a current pull: [references/publishing.md](references/publishing.md) holds that rule for every skill that publishes, and the next step for each code a sync command refuses with. Nothing is decided in Notion but a Weekly row's ticks, which a catch-up applies once the row is Ready (decision 0110 §4): what needs the user is asked in the session (brain-apply).
+Then it publishes what the brain changed, behind a current pull: [references/publishing.md](references/publishing.md) holds that rule for every skill that publishes, and the next step for each code a sync command refuses with. Nothing is decided in Notion but a Weekly row's ticks, which a catch-up applies once the row is Ready (decision 0110 §4), asking first about a changed fact when others can edit the space (0181 §5): what needs the user is asked in the session (brain-apply).
 
-Run CLI commands as `brain <command> --brain <brain> --json`. If `brain` is not found (`command not found`), install it with `npm install -g ultimate-brain`, then retry.
+Run CLI commands as `brain <command> --brain <brain> --json`. If `brain` is not found (`command not found`), install it with `npm install -g ultimate-brain`, then retry. Before writing, read `.agents/write-path.md`.
 
 ## Pull
 
@@ -42,13 +42,13 @@ Run CLI commands as `brain <command> --brain <brain> --json`. If `brain` is not 
    - **Tasks:** the tracked tasks, by id; *(Documents)* the tasks whose Document asked box is ticked; at a catch-up only, the tasks with no Area. Nothing else of the database.
    - **Example rows** (`Example · `, decision 0084) are left out by the snapshot, and nothing is made from one: [references/formats.md](references/formats.md), "Example rows".
    - *(Reports)* the **Report rows** asking a refresh or a fix ([references/formats.md](references/formats.md), "Reading the Report rows") are the brain-query skill's work: run it for each after step 6, or leave them for the next catch-up and say so.
-   - Meetings are not read here. Of the Inbox, read only: the rows with a Brain ID, the **Save to brain receipts** (for a button or a receipt's outcome, read [Prepared edits](references/prepared-edits.md)) and, *(Documents)* from a cut-off, the rows whose Document asked box is ticked: `sync plan` turns each into a `document_requests` item for the brain-catch-up skill (step 3.5). The rest of the Inbox is the brain-ingest skill's.
+   - Meetings are not read here. Of the Inbox, read only: the rows with a Brain ID and, *(Documents)* from a cut-off, the rows whose Document asked box is ticked: `sync plan` turns each into a `document_requests` item for the brain-catch-up skill (step 3.5). The rest of the Inbox is the brain-ingest skill's.
 
    **With `notion_token.path` `program`:** `brain sync pull --output <tmp>/snapshot.json` (`--catch-up` in a catch-up; `<tmp>` is `brain status`'s `run_folder`, else one from `mktemp -d`) reads all of it and writes the snapshot: never read a database or save a reply yourself. It first settles each write an earlier publish never heard back from, by reading the page (its reply's `settled`): commit what it records, and name a write `left` with `NO_DATABASE`, which needs the user. A field the user edited since is kept, and asked like any conflict. On `NOTION_TOKEN_NOT_IN_USE`, say its message unless the reason is `not-set`, and read as below. On `NOTION_READ_INCOMPLETE`, nothing it read counts: read as below, or say the pull didn't finish and name the database. **Otherwise** read and snapshot as [references/by-hand.md](references/by-hand.md), "Pull", says.
 
    *(Documents, Reports)* **Accepted wording,** on every pull: read the promoted Documents and the Report rows as "Accepted wording" below says (steps 1 to 3), so that a page with unresolved Notion text is in the plan and can be protected. After the program's pull, put their rows in a rows file and run `brain sync snapshot --input <tmp>/notion --input <rows file> --output <tmp>/snapshot.json`.
-3. **Snapshot.** Only the CLI writes `snapshot.json`: never write or edit it yourself, and never retype a row (spec/cli.md §5.14.10). A `RELATION_TRUNCATED` warning names a relation Notion returned only in part: it is left out of the snapshot, so not compared this run.
-4. **Plan.** Run `brain sync plan --input snapshot.json` once. It writes nothing. Save the reply's **`data` object** as `plan.json`; `sync apply` rejects the whole reply. Each run of `sync plan` makes new ids, so show the user this `plan.json` and apply this same file; never re-run the plan between showing and applying.
+3. **Snapshot.** Only the CLI writes `snapshot.json`: never write or edit it, and never retype a row (spec/cli.md §5.14.10). A `RELATION_TRUNCATED` warning names a relation Notion returned only in part: left out, so not compared. A `CONTROL_HELD` warning names a row to take nothing in from: say its sentence under Needs you.
+4. **Plan.** Run `brain sync plan --input snapshot.json --output <tmp>/plan.json` once (absolute, a new file): it saves the plan. Read it. Each run makes new ids: show the user this `plan.json`, and apply this file, never a new plan.
 5. **Show the user what will happen,** grouped:
    - **New from Notion** (`create`): "Project *Website for Globex* will be added to the brain."
    - **Refreshed Notion fields** (`updates`): count only.
@@ -61,7 +61,7 @@ Run CLI commands as `brain <command> --brain <brain> --json`. If `brain` is not 
      - `MISSING_REQUIRED`: e.g. a goal with no Area. Fill it in Notion.
      - `UNRESOLVED_RELATION`: a link to a page the brain doesn't know. Sync that row first, or remove the link.
      - `UNKNOWN_BRAIN_ID` or `NOTION_ID_MISMATCH`: a page and a note disagree. Ask before doing anything.
-   - **Ignored:** e.g. `NOT_CORRECTABLE`, `MODULE_OFF`, `REVIEW_ROW`: what to say for each is in [references/formats.md](references/formats.md), "Ignored plan items".
+   - **Ignored:** e.g. `NOT_CORRECTABLE`, `MODULE_OFF`, `RETIRED_DATABASE`: what to say for each is in [references/formats.md](references/formats.md), "Ignored plan items".
 
    The apply needs no yes: creates are the user's own new rows, refreshed fields are Notion's, and corrections and finished tasks only wait for the session's question.
 6. **Apply.** First settle accepted wording ("Accepted wording" steps 4, 5 and 8): each item you will import, and each adoption the user chose, goes in a `--verified` file; each one you won't (the user said no, or it changed since the plan) gets a `--hold <note id>`. Then run `brain sync apply --input plan.json [--verified <file>] [--hold <note id>]…`. If it stops halfway or an item fails for a passing reason, the same command resumes it. For an unattended catch-up, add `--skip-conflicted`: a row with a conflict is left whole until the user answers it (0051). Read each item's `result`: a correction or a finished task is `written` (a new pending proposal), `updated` (one already waiting, with the new value) or `withdrawn`. Report every `failed` item with its `reason`, and name a `skipped` one with `BASELINE_CHANGED` under Check ("changed while the sync ran: read again at the next one"). Go on from the lists the apply returns.
@@ -72,16 +72,17 @@ Run CLI commands as `brain <command> --brain <brain> --json`. If `brain` is not 
 
 ## Push
 
-9. **Render.** With `settings.publish: ask` (see `brain status`), ask once whether to publish now, unless the user asked for this publish. Run `brain sync render --changed --plan plan.json`. It holds back every edit of the user's that nobody has decided on.
-10. **Write.** **With `notion_token.path` `program`:** save step 9's `data` as `render.json` and run `brain sync publish --render render.json`. It settles first, as the pull does, then writes every item's properties, reads each back and records it (`how: "held"`: Notion already held the value, so nothing was sent): never write them through the MCP. Then, by each item's result:
-    - `waiting` `relations`: `sync render --pending` on the same `data`, then `sync publish` on that render;
-    - `waiting` `body`, `page` or `trash`: in a session, render again (`sync render --changed --plan plan.json`) and write those items as [references/by-hand.md](references/by-hand.md), "Push", says; an unattended run writes no body and says how many pages wait for the next session;
-    - `kept`: a field of yours Notion holds, kept and named in the report; `differs`, `unknown` and `failed`: named, and never sent again by hand.
+9. **Render.** With `settings.publish: ask` (see `brain status`), ask once whether to publish now, unless the user asked for this publish. Run `brain sync render --changed --plan plan.json`. It holds back every edit of the user's that nobody has decided on. A `skipped` Weekly row with `withheld: true` may show text the user excluded: publish it by brain-catch-up [references/weekly-ticks.md](../brain-catch-up/references/weekly-ticks.md), "Step 4.1.1c".
+10. **Write.** **With `notion_token.path` `program`:** run step 9 with `--output <tmp>/render.json`, then `brain sync publish --render render.json`. It settles first, as the pull does, then writes every item's properties, reads each back and records it (`how: "held"`: Notion already held the value, so nothing was sent): never write them through the MCP. Then, by each item's result:
+    - `waiting` `relations`: `sync render --pending` on that file, with a new `--output`, then `sync publish` on that render;
+    - `waiting` `body`, `page` or `trash`: in a session, render again (`sync render --changed --plan plan.json`) and write those items as [references/by-hand.md](references/by-hand.md), "Push", says; an unattended run writes no body (the program makes the weekly job's new row whole) and says how many pages wait for the next session;
+    - `kept`: a field of yours Notion holds, kept and named in the report; `differs`, `refused` (Notion applied nothing), `unknown` and `failed`: named, and never sent again by hand.
+    - Name each item by the title `brain query --read <its id>` returns, never by searching or opening the brain's files for its id.
 
     On `NOTION_TOKEN_NOT_IN_USE`, say its message unless the reason is `not-set`. **Otherwise** write as [references/by-hand.md](references/by-hand.md), "Push", says. Either way, never write a meeting's Name, Date or body (0007), and for `pending_relations` publish those notes first, record them, then render again with the same `--plan plan.json`; a `--pending` refused with `TOO_OLD` means pull again, then `render --changed`.
 11. **Record** what you wrote through the MCP with `brain sync record` ([references/by-hand.md](references/by-hand.md), "Push" step 2). The program records its own writes. A section that can't be written, and **"write the brief again"** for a page `brain status` names under `brief-not-written`: [references/writes.md](references/writes.md), "A section that can't be written".
 12. **Clear Accepted** on the pages whose acceptance this run consumed ("Accepted wording" step 7).
-13. **Log** with `brain log publish - pages=<n>` (`sync record` does not log), then **commit:** `publish: <n> pages to Notion`. After the run's last commit, push per `settings.push` (the brain's AGENTS.md, "Write path"), never off the working branch. The report then ends with the backup line (brain-setup references/backup.md, "The report's last line"): none after a push that succeeded; `<n> changes not backed up yet (Back up after each run: remind me).` with `remind`; `Not backed up: <reason>. Say "fix my backup".` when the push failed or wasn't made.
+13. **Log** with `brain log publish - pages=<n>` (`sync record` does not log), then **commit:** `publish: <n> pages to Notion`. After the run's last commit, push per `settings.push` (`.agents/write-path.md`), never off the working branch. The report then ends with the backup line (brain-setup references/backup.md, "The report's last line"): none after a push that succeeded; `<n> changes not backed up yet (Back up after each run: remind me).` with `remind`; `Not backed up: <reason>. Say "fix my backup".` when the push failed or wasn't made.
 14. **Report** in three lines (decision 0037):
     ```
     Done: 3 imported · 1 correction accepted · 6 pages published
