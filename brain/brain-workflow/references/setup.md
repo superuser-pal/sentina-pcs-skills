@@ -2,13 +2,15 @@
 
 spec/connected-workflows.md §2–§4. Ask only for what you can't find, and ask it in one message.
 
+**In a Spanish space** (`notion.language` is `es`), the names here are the English ones: every query and write takes the space's own, from `names` in `brain sync properties` (for Tasks, the mapped ones).
+
 **First, the Factory.** Unless a workflow is already open here, read factory.md's "Connect a folder": it says when this folder is offered as a Factory, and then replaces the destination, the settings and the summary below. What follows is a Project or an Area: with Factories off, after a no, or when the user asks for one instead.
 
 ## 1. Find what you can
 
 1. **The working folder:** the current folder unless the user names another. Note whether it is a Git repo, and whether it is a linked repo: `brain status` lists `repos`; a folder whose path is a `repos` entry's `path` is that repo, and its name goes in `folder.repo`. When the folder is not the brain and has no `.brain` file, or its `.brain` (JSON, a plain file read) has a `skills.names` list without `brain-workflow`, the summary in section 3 also offers to install the brain skills there.
 2. **The brain:** `brain status`. Exit 3 means no brain resolves: stop and say so (set `BRAIN_DIR`, or pass `--brain <the brain>`). Any command that stops with `WRONG_BRAIN`: run it again with `--brain <the brain you mean>`. Note `modules` and `notion.tasks_database`.
-3. **The destination:** one existing Project **or** Area, never both. Search `brain index --json` (titles and aliases) for close matches to the folder's name, the repo's kit `placement` (a kit-linked repo's one Project, else its `area`) and what the user said; list the best few, each with where it sits (its Area, and the Area's Domain, from the "Your structure" section of the brain's AGENTS.md), so two similar names can be told apart. Create a new Project or Area only when the user asks: `brain note new` through the normal path, then publish it (brain-sync) so it has a Notion page.
+3. **The destination:** one existing Project **or** Area, never both. Search `brain index --json` (titles and aliases) for close matches to the folder's name, the repo's kit `placement` (a kit-linked repo's one Project, else its `area`) and what the user said; list the best few, each with where it sits (its Area, and the Area's Domain, from the "Your structure" section of the brain's AGENTS.md), so two similar names can be told apart. Create a new Project or Area only when the user asks: read `<brain path>/.agents/write-path.md`, the rules for every write there, then `brain note new` through the normal path, then publish it (brain-sync) so it has a Notion page.
 4. **Relations** (optional): a Goal (with a Project destination), People, Orgs. Only ids the brain has.
 5. **Work type, logging level, Log artifacts:** read the destination's page through the MCP. Its properties **Workflow**, **Work type**, **Logging level** and **Log artifacts** (labels matched case-insensitively):
 
@@ -18,7 +20,7 @@ spec/connected-workflows.md §2–§4. Ask only for what you can't find, and ask
    | Logging level: Tasks only / Tasks + final outputs / Full durable record / Custom | `tasks_only` / `tasks_and_finals` / `full` / `custom` |
    | Log artifacts: Briefs, Plans, Specifications, Decisions, Final deliverables | `brief`, `plan`, `specification`, `decision`, `final` (read only with Custom) |
 
-   An empty Work type is asked (a Git repo with code suggests Software). An empty level suggests **Tasks + final outputs**. Say what each level publishes:
+   An empty Work type is asked (a Git repo with code suggests Software). An empty level suggests **Tasks + final outputs**; one not in this table, **Tasks only**. Say what each level publishes:
    - Tasks only: the tasks, and links to deliverables kept elsewhere;
    - Tasks + final outputs: the tasks, and final deliverables once approved;
    - Full durable record: the tasks, and approved briefs, plans, specifications, decisions and finals;
