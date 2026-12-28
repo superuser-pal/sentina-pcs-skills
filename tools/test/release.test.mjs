@@ -89,7 +89,7 @@ test("prepareRelease packs the tag's snapshot with the tag message in the notes,
 });
 
 const SOURCE = "e".repeat(40);
-const productMessage = (version = "0.23.0-rc.1") => `ultimate-brain ${version}: the skills of ${SOURCE}`;
+const productMessage = (version = "0.23.0-rc.1", name = "ultimate-brain") => `${name} ${version}: the skills of ${SOURCE}`;
 
 /** A public commit as the product's release makes it (§10.7): main's tree, brain/ and snapshot.config.json replaced. */
 function productCommit(repo, { files, extra = {} }) {
@@ -102,9 +102,10 @@ function productCommit(repo, { files, extra = {} }) {
 }
 
 test("a product release's tag message is recognised, and nothing else is", () => {
-  assert.deepEqual(productTag(`${productMessage()}\n`), { version: "0.23.0-rc.1", commit: SOURCE });
-  assert.deepEqual(productTag(productMessage("0.23.0").replace(/$/, "\r\n")), { version: "0.23.0", commit: SOURCE });
-  for (const other of ["", `Product-skills: ${SOURCE}`, `ultimate-brain 0.23: the skills of ${SOURCE}`, `ultimate-brain 0.23.0: the skills of ${SOURCE.slice(1)}`, `${productMessage()}\nmore`]) {
+  assert.deepEqual(productTag(`${productMessage()}\n`), { name: "ultimate-brain", version: "0.23.0-rc.1", commit: SOURCE });
+  assert.deepEqual(productTag(productMessage("0.23.0").replace(/$/, "\r\n")), { name: "ultimate-brain", version: "0.23.0", commit: SOURCE });
+  assert.deepEqual(productTag(productMessage("0.25.0-rc.1", "sentina-pcs")), { name: "sentina-pcs", version: "0.25.0-rc.1", commit: SOURCE });
+  for (const other of ["", `Product-skills: ${SOURCE}`, productMessage("0.25.0", "another-package"), `ultimate-brain 0.23: the skills of ${SOURCE}`, `ultimate-brain 0.23.0: the skills of ${SOURCE.slice(1)}`, `${productMessage()}\nmore`]) {
     assert.equal(productTag(other), null, other);
   }
 });
@@ -179,6 +180,8 @@ test("a product's release is verified by its notes and its tarball, against a re
   assert.match(problems({ release: { ...release, body: body.replace(asset.sha256, "0".repeat(64)) } }).join(), /Tarball-SHA256 line doesn't match/);
   assert.match(problems({ release: { ...release, body: body.replace("CLI: >=0.23.0", "CLI: >=0.22.0") } }).join(), /CLI line isn't/);
   assert.match(problems({ release: { ...release, body: body.replace(/^Product: .*$/m, "") } }).join(), /Product line/);
+  assert.match(problems({ product: { ...product, name: "sentina-pcs" } }).join(), /Product line isn't "sentina-pcs 0\.23\.0-rc\.1 at/);
+  assert.deepEqual(problems({ product: { ...product, name: "sentina-pcs" }, release: { ...release, body: body.replace("Product: ultimate-brain", "Product: sentina-pcs") } }), []);
   assert.match(problems({ release: { ...release, prerelease: false } }).join(), /isn't marked a prerelease/);
   assert.match(problems({ asset: null }).join(), /no asset ultimate-brain-skills-1\.1\.0-rc\.1\.tar\.gz/);
   assert.match(problems({ asset: { ...asset, manifest: { ...asset.manifest, version: "1.1.0" } } }).join(), /says version 1\.1\.0/);
