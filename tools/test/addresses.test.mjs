@@ -14,6 +14,7 @@ test("a release's tarball is found under the repository's old name and its new o
   assert.equal(assetIn(["ultimate-brain-skills-1.21.0.tar.gz"], "1.21.0"), "ultimate-brain-skills-1.21.0.tar.gz");
   assert.equal(assetIn(["notes.txt", "sentina-pcs-skills-1.21.0.tar.gz"], "1.21.0"), "sentina-pcs-skills-1.21.0.tar.gz");
   assert.equal(assetIn(["sentina-pcs-skills-1.20.0.tar.gz", "sentina-pcs-1.21.0.tar.gz"], "1.21.0"), null);
+  for (const name of ["old-ultimate-brain-skills-1.21.0.tar.gz", "my-sentina-pcs-skills-1.21.0.tar.gz", "sentina-pcs-skills-1.21.0.tar.gz.sig"]) assert.equal(assetIn([name], "1.21.0"), null, name);
 });
 
 test("only this repository's other name is taken for the same address", () => {

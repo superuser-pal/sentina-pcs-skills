@@ -12,6 +12,9 @@ export const assetNames = (version) => SKILLS_NAMES.map((name) => `${name}-${ver
 /** The tarball's name among a release's `assets`, or null. */
 export const assetIn = (assets, version) => assetNames(version).find((name) => assets.includes(name)) ?? null;
 
+/** Whether `named` is the product's repository, under either name, of the owner of `address`. */
+export const isProductAddress = (named, address) => PRODUCT_NAMES.some((name) => named === `${address.slice(0, address.lastIndexOf("/"))}/${name}`);
+
 /**
  * The address to rebuild a release with: the one its own manifest names when that is `address` under this repository's
  * other name, else `address` itself, so a release from anywhere else still differs from its rebuild.

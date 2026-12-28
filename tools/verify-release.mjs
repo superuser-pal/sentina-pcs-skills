@@ -11,11 +11,11 @@ import { mkdir, mkdtemp, readdir, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { addressReleasedUnder, assetIn, assetNames } from "./lib/addresses.mjs";
+import { assetIn, assetNames } from "./lib/addresses.mjs";
 import { ROOT, loadSchema, parseArgs, run } from "./lib/cli.mjs";
 import { git } from "./lib/git.mjs";
-import { listFiles, snapshotDifference, tagVersion } from "./lib/release.mjs";
-import { buildSnapshot, sha256, validateSnapshot, writeSnapshot } from "./lib/snapshot.mjs";
+import { listFiles, rebuildReleased, snapshotDifference, tagVersion } from "./lib/release.mjs";
+import { sha256, validateSnapshot, writeSnapshot } from "./lib/snapshot.mjs";
 
 await run(async () => {
   const args = parseArgs(process.argv.slice(2));
@@ -33,17 +33,18 @@ await run(async () => {
   const tarball = join(download, name);
   await mkdir(released);
   execFileSync("tar", ["-xzf", tarball, "-C", released]);
-
-  git(ROOT, ["fetch", "--quiet", "--force", "origin", `refs/tags/${args.tag}:refs/tags/${args.tag}`]);
-  const named = JSON.parse(await readFile(join(released, "snapshot.json"), "utf8")).source?.repository;
-  const built = buildSnapshot({ repo: ROOT, commit: `refs/tags/${args.tag}`, version, repository: addressReleasedUnder(named, `https://github.com/${repo}`) });
-  await writeSnapshot(built, rebuilt);
-
   const schema = loadSchema();
-  for (const [label, folder] of [["released", released], ["rebuilt", rebuilt]]) {
+  const checked = async (label, folder) => {
     const reason = await validateSnapshot(folder, schema);
     if (reason !== null) throw new Error(`${label} snapshot is invalid: ${reason}`);
-  }
+  };
+  await checked("released", released);
+
+  git(ROOT, ["fetch", "--quiet", "--force", "origin", `refs/tags/${args.tag}:refs/tags/${args.tag}`]);
+  const named = JSON.parse(await readFile(join(released, "snapshot.json"), "utf8")).source;
+  const built = rebuildReleased({ repo: ROOT, tag: args.tag, named, address: `https://github.com/${repo}` });
+  await writeSnapshot(built, rebuilt);
+  await checked("rebuilt", rebuilt);
   const difference = await snapshotDifference(released, rebuilt);
   if (difference !== null) throw new Error(`the release and the rebuild differ: ${difference}`);
   const notes = JSON.parse(execFileSync("gh", ["release", "view", args.tag, "--repo", repo, "--json", "body"], { encoding: "utf8" })).body;
