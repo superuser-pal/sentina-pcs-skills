@@ -79,19 +79,20 @@ export async function snapshotDifference(a, b, { except = [] } = {}) {
   return null;
 }
 
-// A tag pushed by an Ultimate Brain product release (spec/skills-delivery.md §10.6 and §10.7). The product builds the
+// A tag pushed by a Sentina PCS product release (spec/skills-delivery.md §10.6 and §10.7). The product builds the
 // public commit on top of main's head, replacing only brain/, snapshot.config.json, LICENSE and NOTICE.md, pushes only the
 // annotated tag, and then creates the release itself. The workflow never publishes such a tag; it verifies the release.
 
-const PRODUCT_MESSAGE = /^ultimate-brain (\S+): the skills of ([0-9a-f]{40})$/;
+// The product's package was `ultimate-brain` before 0.25.0, and is `sentina-pcs` from then on.
+const PRODUCT_MESSAGE = /^(ultimate-brain|sentina-pcs) (\S+): the skills of ([0-9a-f]{40})$/;
 const PRODUCT_FILES = ["snapshot.config.json", "LICENSE", "NOTICE.md"];
 export const PRODUCT_PATHS = "brain/, snapshot.config.json, LICENSE and NOTICE.md";
 
-/** `{ version, commit }` of the product release an annotated tag's message names, or null when it isn't a product tag. */
+/** `{ name, version, commit }` of the product release an annotated tag's message names, or null when it isn't a product tag. */
 export function productTag(message) {
   const match = PRODUCT_MESSAGE.exec(message.replace(/\r\n?/g, "\n").trim());
-  if (match === null || parseVersion(match[1]) === null) return null;
-  return { version: match[1], commit: match[2] };
+  if (match === null || parseVersion(match[2]) === null) return null;
+  return { name: match[1], version: match[2], commit: match[3] };
 }
 
 /**
@@ -135,7 +136,8 @@ export function productReleaseProblems({ tag, product, release, built, asset }) 
   const version = tagVersion(tag);
   const notes = noteValues(release.body);
   const problems = [];
-  if (notes.product !== `ultimate-brain ${product.version} at ${product.commit}`) problems.push(`the notes' Product line isn't "ultimate-brain ${product.version} at ${product.commit}"`);
+  const said = `${product.name} ${product.version} at ${product.commit}`;
+  if (notes.product !== said) problems.push(`the notes' Product line isn't "${said}"`);
   if (notes.integrity !== built.integrity) problems.push(`the notes' Integrity line isn't ${built.integrity}, the integrity of brain/ at the tag`);
   if (notes.cli !== built.cli) problems.push(`the notes' CLI line isn't ${built.cli}, the range at the tag`);
   if (release.prerelease !== version.includes("-")) problems.push(release.prerelease ? `${version} is marked a prerelease` : `${version} isn't marked a prerelease`);

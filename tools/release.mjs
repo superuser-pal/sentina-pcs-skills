@@ -4,7 +4,8 @@
  * tag is malformed, its commit isn't on main or lacks successful CI on main, it is already released, or its version is
  * not higher than every released one. Otherwise builds, validates and publishes the snapshot as a GitHub release.
  *
- * A tag an Ultimate Brain product release pushed (its message `ultimate-brain <version>: the skills of <commit>`, §10.7)
+ * A tag a Sentina PCS product release pushed (its message `<package> <version>: the skills of <commit>`, §10.7; the
+ * package is `sentina-pcs`, and `ultimate-brain` before 0.25.0)
  * is never published here: the product creates its release. The run checks that the tagged commit is main plus only
  * the product's paths, waits for that release, and fails unless its notes and tarball match a rebuild of the tag.
  *
@@ -91,7 +92,7 @@ async function verifyProductRelease({ tag, sha, product, args }) {
   }
   const problems = productReleaseProblems({ tag, product, release, built: built.manifest, asset });
   if (problems.length > 0) throw new Error(`the release of ${tag} doesn't match its tag. Nothing was changed; a published release is never replaced:\n- ${problems.join("\n- ")}`);
-  console.log(`verified ${tag}: published by ultimate-brain ${product.version}, ${built.manifest.integrity}`);
+  console.log(`verified ${tag}: published by ${product.name} ${product.version}, ${built.manifest.integrity}`);
 }
 
 await run(async () => {
