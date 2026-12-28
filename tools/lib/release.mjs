@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import { readdir, readFile } from "node:fs/promises";
 import { join, relative } from "node:path";
 
-import { assetIn, assetNames } from "./addresses.mjs";
+import { addressReleasedUnder, assetIn, assetNames, isProductAddress } from "./addresses.mjs";
 import { git, gitOk } from "./git.mjs";
 import { compareVersions, parseVersion } from "./semver.mjs";
 import { buildSnapshot, sha256, validateSnapshot, writeSnapshot } from "./snapshot.mjs";
@@ -118,6 +118,21 @@ export function productTagFacts(repo, sha, main) {
     parentOnMain: gitOk(repo, ["merge-base", "--is-ancestor", parents[0], main]),
     changed: git(repo, ["diff", "--name-only", "--no-renames", "-z", parents[0], sha]).split("\0").filter(Boolean),
   };
+}
+
+/**
+ * Rebuild a released tag to compare it with what was published, byte for byte. `named` is the `source` of the released
+ * manifest and `address` this repository's. A snapshot this repository built names this repository and the tagged commit.
+ * One the product built (from brain-v1.19.0-rc.1 on, §10.7) names the product's repository and commit, and the tag's
+ * message says which commit: any other source is left out of the rebuild, so the two differ.
+ */
+export function rebuildReleased({ repo, tag, named, address }) {
+  const ref = `refs/tags/${tag}`;
+  const built = buildSnapshot({ repo, commit: ref, version: tagVersion(tag), repository: addressReleasedUnder(named?.repository, address) });
+  const annotated = git(repo, ["cat-file", "-t", ref]).trim() === "tag";
+  const product = annotated ? productTag(git(repo, ["tag", "-l", "--format=%(contents)", tag])) : null;
+  if (product !== null && isProductAddress(named?.repository, address)) built.manifest.source = { repository: named.repository, commit: product.commit };
+  return built;
 }
 
 const NOTE_LINES = { product: /^Product: (.+)$/m, integrity: /^Integrity: (.+)$/m, tarball: /^Tarball-SHA256: (.+)$/m, cli: /^CLI: (.+)$/m };
