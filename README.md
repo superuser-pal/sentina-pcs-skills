@@ -38,9 +38,9 @@ A repository you link to your brain gets three of them (brain-query, brain-workf
 
 Each release is a tag `brain-v<version>` and a GitHub release holding one snapshot of `brain/`. A snapshot names the range of `ultimate-brain` versions it works with, and the package refuses one outside it. Your brain records the version it runs in `skills.lock.json`. How the skills are written and released: [BRAIN-SKILLS.md](BRAIN-SKILLS.md).
 
-## The general skills
+## Where this repository comes from
 
-This repository began as a copy of [mattpocock/skills](https://github.com/mattpocock/skills), and still carries his general engineering and productivity skills, unchanged, under [`skills/`](skills/): see [engineering](skills/engineering/README.md), [productivity](skills/productivity/README.md), [misc](skills/misc/README.md), [in-progress](skills/in-progress/README.md) and [deprecated](skills/deprecated/README.md). They are kept in step with his repository and are **not** part of what a brain installs. To use them, install them from [his repository](https://github.com/mattpocock/skills), where they are maintained and documented.
+It began as a copy of [mattpocock/skills](https://github.com/mattpocock/skills), Matt Pocock's general engineering and productivity skills, and its history holds them. In December 2026 they left this repository: he maintains them in his, so install them [from there](https://github.com/mattpocock/skills). One general skill by another author stays, in [`third-party/`](third-party/humanizer/ORIGIN.md); a brain doesn't install it.
 
 ## Something is wrong, or you have a question
 
@@ -48,4 +48,4 @@ Open an issue on the [Ultimate Brain repository](https://github.com/superuser-pa
 
 ## Credits and licence
 
-MIT, see [LICENSE](LICENSE). This repository is derived from [mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock, with its full history, and is not affiliated with or endorsed by him. [NOTICE.md](NOTICE.md) says which files are his and which are this repository's, and credits the third-party skill it carries.
+MIT, see [LICENSE](LICENSE). This repository is derived from [mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock, with its full history, and is not affiliated with or endorsed by him. [NOTICE.md](NOTICE.md) credits the brain skills that follow one of his, and the third-party skill this repository carries.
