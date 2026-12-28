@@ -1,6 +1,6 @@
 # Origin
 
-This folder holds humanizer, a general skill this fork carries unchanged from its own repository (decision 0081 §7 in Ultimate Brain).
+This folder holds humanizer, a general skill this fork carries unchanged from its own repository (decision 0081 §7 in Sentina PCS).
 
 - **Repository:** https://github.com/blader/humanizer
 - **Commit:** `b48c832f0f809c1b5658edbb838c2521b72f2413` (humanizer 4.0.0)

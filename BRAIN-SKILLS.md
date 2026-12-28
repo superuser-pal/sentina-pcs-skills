@@ -1,8 +1,9 @@
-# Writing the brain skills
+# How the brain skills are written and released
 
-The operational skills of Ultimate Brain, the `brain-*` skills each brain pins, are written here and nowhere else (spec/skills-delivery.md §9 in the Ultimate Brain repository). The product repository has no editable copy: it vendors a released snapshot of `brain/` and refuses an edited one.
+The skills of Sentina PCS are written in the [Sentina PCS repository](https://github.com/superuser-pal/ultimate-brain), in its `brain/<name>/` folders, together with the program they use (its decision 0168). This repository holds the copy each release publishes.
 
-- **Where:** `brain/<name>/`, one folder per skill, holding `SKILL.md` and any references it links. `snapshot.config.json` holds the CLI range of the next release and the skills `brain link` installs in a linked folder (`linked_repo`).
-- **How a change arrives:** a pull request to `main`. It passes the checks (`skills`, `names`, `snapshot`, `impact`, `leak`) and declares its brain impact in its body: `none`, `compatible`, or `coordinated` with a `Product:` link to the Ultimate Brain issue or PR that needs it (spec/skills-delivery.md §10.3, §10.4). `main` accepts merge commits only.
-- **How it reaches a brain:** an annotated tag `brain-v<version>` on a commit of `main` whose CI succeeded publishes the snapshot (§10.2). A released tag is never moved or deleted, so a fix is a new version. An Ultimate Brain task then vendors the release in the product (§9.5), and each brain takes it at its next `brain upgrade` with the CLI that ships it. A tag pushed by an Ultimate Brain product release (§10.7), with the message `ultimate-brain <version>: the skills of <commit>`, points to `main`'s head plus the product's `brain/`, `snapshot.config.json`, `LICENSE` and `NOTICE.md`; the product creates its release, and the release workflow only checks that release's notes and tarball against a rebuild of the tag.
-- **Findings** about a skill are filed in the Ultimate Brain repository as `dogfood` issues; the task that fixes one makes its skill change here.
+- **A change to a skill** is a pull request there, not here. Findings are filed there too.
+- **A release:** the product's release pushes an annotated tag `brain-v<version>`. It points to this repository's `main` plus the product's `brain/`, `snapshot.config.json`, `LICENSE` and `NOTICE.md` (its spec/skills-delivery.md §10.7). The product creates the GitHub release, and the workflow here only checks its notes and its tarball against a rebuild of the tag. A released tag is never moved or deleted, so a fix is a new version.
+- **`main`** isn't moved by a release, so its `brain/` can be older than the newest tag.
+- **How it reaches a brain:** the `sentina-pcs` package ships the same copy, and each brain takes it at its next `brain upgrade`.
+- **A pull request here** changes the tools, the checks or these pages. It passes the checks (`skills`, `names`, `snapshot`, `impact`, `leak`) and declares its brain impact in its body. `main` accepts merge commits only.

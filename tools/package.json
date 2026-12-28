@@ -2,7 +2,7 @@
   "name": "ultimate-brain-skills-tools",
   "private": true,
   "type": "module",
-  "description": "Build, check and release tooling for the ultimate-brain-skills fork (Ultimate Brain spec/skills-delivery.md §10).",
+  "description": "Build, check and release tooling for the ultimate-brain-skills fork (Sentina PCS spec/skills-delivery.md §10).",
   "engines": { "node": ">=22.6" },
   "scripts": {
     "test": "node --test \"test/*.test.mjs\""
