@@ -1,8 +1,8 @@
 // The impact declaration of spec/skills-delivery.md §10.4.
+import { isProductLink, PRODUCT_NAMES } from "./addresses.mjs";
 
 const DECLARATION = /^Brain impact: (none|compatible|coordinated)$/;
 const ANY_DECLARATION = /^Brain impact:/;
-const PRODUCT_LINK = /^Product: https:\/\/github\.com\/[^/]+\/ultimate-brain\/(issues|pull)\/[0-9]+$/;
 const FENCE = /^ {0,3}(`{3,}|~{3,})(.*)$/;
 
 /**
@@ -61,7 +61,7 @@ export function parseDeclaration(body) {
   if (declared.length > 1) return { error: "the PR body has more than one `Brain impact:` line" };
   const match = DECLARATION.exec(declared[0]);
   if (match === null) return { error: `\`${declared[0]}\` is not one of none, compatible, coordinated` };
-  return { value: match[1], links: lines.filter((line) => PRODUCT_LINK.test(line)).map((line) => line.slice("Product: ".length)) };
+  return { value: match[1], links: lines.filter(isProductLink).map((line) => line.slice("Product: ".length)) };
 }
 
 /** Whether a changed path is an operational change: anything in brain/, or snapshot.config.json. */
@@ -83,6 +83,6 @@ export function impactProblem({ body, changed, cliChanged }) {
       if (operational.length === 0) return "declared compatible, but the PR changes nothing in brain/ or snapshot.config.json; declare none";
       return cliChanged ? "declared compatible, but the PR changes the CLI range in snapshot.config.json; declare coordinated with a Product: link" : null;
     default:
-      return declaration.links.length > 0 ? null : "declared coordinated without a `Product: https://github.com/<owner>/ultimate-brain/(issues|pull)/<n>` line";
+      return declaration.links.length > 0 ? null : `declared coordinated without a \`Product: https://github.com/<owner>/(${PRODUCT_NAMES.join("|")})/(issues|pull)/<n>\` line`;
   }
 }

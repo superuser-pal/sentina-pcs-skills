@@ -7,10 +7,11 @@
  *   node tools/verify-release.mjs --tag brain-v1.0.0 [--repo owner/ultimate-brain-skills]
  */
 import { execFileSync } from "node:child_process";
-import { mkdir, mkdtemp, readFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
+import { addressReleasedUnder, assetIn, assetNames } from "./lib/addresses.mjs";
 import { ROOT, loadSchema, parseArgs, run } from "./lib/cli.mjs";
 import { git } from "./lib/git.mjs";
 import { listFiles, snapshotDifference, tagVersion } from "./lib/release.mjs";
@@ -27,12 +28,15 @@ await run(async () => {
   const released = join(work, "released");
   const rebuilt = join(work, "rebuilt");
   execFileSync("gh", ["release", "download", args.tag, "--repo", repo, "--dir", download]);
-  const tarball = join(download, `ultimate-brain-skills-${version}.tar.gz`);
+  const name = assetIn(await readdir(download), version);
+  if (name === null) throw new Error(`the release has no asset ${assetNames(version).join(" or ")}`);
+  const tarball = join(download, name);
   await mkdir(released);
   execFileSync("tar", ["-xzf", tarball, "-C", released]);
 
   git(ROOT, ["fetch", "--quiet", "--force", "origin", `refs/tags/${args.tag}:refs/tags/${args.tag}`]);
-  const built = buildSnapshot({ repo: ROOT, commit: `refs/tags/${args.tag}`, version, repository: `https://github.com/${repo}` });
+  const named = JSON.parse(await readFile(join(released, "snapshot.json"), "utf8")).source?.repository;
+  const built = buildSnapshot({ repo: ROOT, commit: `refs/tags/${args.tag}`, version, repository: addressReleasedUnder(named, `https://github.com/${repo}`) });
   await writeSnapshot(built, rebuilt);
 
   const schema = loadSchema();

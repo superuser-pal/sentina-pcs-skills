@@ -183,7 +183,10 @@ test("a product's release is verified by its notes and its tarball, against a re
   assert.match(problems({ product: { ...product, name: "sentina-pcs" } }).join(), /Product line isn't "sentina-pcs 0\.23\.0-rc\.1 at/);
   assert.deepEqual(problems({ product: { ...product, name: "sentina-pcs" }, release: { ...release, body: body.replace("Product: ultimate-brain", "Product: sentina-pcs") } }), []);
   assert.match(problems({ release: { ...release, prerelease: false } }).join(), /isn't marked a prerelease/);
-  assert.match(problems({ asset: null }).join(), /no asset ultimate-brain-skills-1\.1\.0-rc\.1\.tar\.gz/);
+  assert.match(problems({ asset: null }).join(), /no asset ultimate-brain-skills-1\.1\.0-rc\.1\.tar\.gz or sentina-pcs-skills-1\.1\.0-rc\.1\.tar\.gz/);
+  const renamed = { ...release, assets: ["sentina-pcs-skills-1.1.0-rc.1.tar.gz"] };
+  assert.deepEqual(problems({ release: renamed }), [], "the tarball under the repository's new name");
+  assert.match(problems({ release: renamed, asset: { ...asset, sha256: "0".repeat(64) } }).join(), /doesn't match sentina-pcs-skills-1\.1\.0-rc\.1\.tar\.gz/);
   assert.match(problems({ asset: { ...asset, manifest: { ...asset.manifest, version: "1.1.0" } } }).join(), /says version 1\.1\.0/);
 
   writeFileSync(join(extracted, "brain-query/SKILL.md"), "tampered\n");
