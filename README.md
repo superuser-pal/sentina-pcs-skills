@@ -1,6 +1,6 @@
 # Sentina PCS skills
 
-The agent skills behind [Sentina PCS](https://github.com/superuser-pal/ultimate-brain), published by Sentina.
+The agent skills behind [Sentina PCS](https://github.com/superuser-pal/sentina-pcs), published by Sentina.
 
 Sentina PCS is your personal context system. It keeps what you know in your brain: Markdown notes in a Git repository on your computer. A coding agent (Claude Code or Codex) keeps it up to date, and you review and navigate it in Notion. Nothing your brain knows changes without your approval.
 
@@ -8,7 +8,7 @@ The `brain` command does the exact work: it reads and writes notes, checks them,
 
 ## You don't install anything from here
 
-**Setting up a brain? You don't need to clone this repository.** Start from [Sentina PCS's own page](https://github.com/superuser-pal/ultimate-brain#readme). The `sentina-pcs` package ships a released copy of these skills and writes them into your brain folder, for Claude Code and for Codex. `brain upgrade` brings a newer copy when you update the package.
+**Setting up a brain? You don't need to clone this repository.** Start from [Sentina PCS's own page](https://github.com/superuser-pal/sentina-pcs#readme). The `sentina-pcs` package ships a released copy of these skills and writes them into your brain folder, for Claude Code and for Codex. `brain upgrade` brings a newer copy when you update the package.
 
 ## The skills
 
@@ -38,7 +38,7 @@ A repository you link to your brain gets three of them (brain-query, brain-workf
 
 ## Versions
 
-Each release is a tag `brain-v<version>` and a GitHub release holding one snapshot of `brain/`. **Read the skills at the newest one,** in [Releases](https://github.com/superuser-pal/ultimate-brain-skills/releases): a release doesn't change `main`, so the [`brain/`](brain/) here can be older and lack some of the skills above. A snapshot names the range of program versions it works with, and the package refuses one outside it. Your brain records the version it runs in `skills.lock.json`. How the skills are written and released: [BRAIN-SKILLS.md](BRAIN-SKILLS.md).
+Each release is a tag `brain-v<version>` and a GitHub release holding one snapshot of `brain/`. **Read the skills at the newest one,** in [Releases](https://github.com/superuser-pal/sentina-pcs-skills/releases): a release doesn't change `main`, so the [`brain/`](brain/) here can be older and lack some of the skills above. A snapshot names the range of program versions it works with, and the package refuses one outside it. Your brain records the version it runs in `skills.lock.json`. How the skills are written and released: [BRAIN-SKILLS.md](BRAIN-SKILLS.md).
 
 ## Where this repository comes from
 
@@ -46,7 +46,7 @@ It began as a copy of [mattpocock/skills](https://github.com/mattpocock/skills),
 
 ## Something is wrong, or you have a question
 
-Open an issue on the [Sentina PCS repository](https://github.com/superuser-pal/ultimate-brain/issues/new/choose). Issues are public, so paste no notes, client names, Notion links or tokens. For a security problem, see its [SECURITY.md](https://github.com/superuser-pal/ultimate-brain/blob/main/SECURITY.md). More in [CONTRIBUTING.md](CONTRIBUTING.md).
+Open an issue on the [Sentina PCS repository](https://github.com/superuser-pal/sentina-pcs/issues/new/choose). Issues are public, so paste no notes, client names, Notion links or tokens. For a security problem, see its [SECURITY.md](https://github.com/superuser-pal/sentina-pcs/blob/main/SECURITY.md). More in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Credits and licence
 

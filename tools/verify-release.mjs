@@ -4,7 +4,7 @@
  * rebuild the tag's commit, and check that both validate (§2.3), that every file is byte-identical, and that the notes'
  * Integrity and Tarball-SHA256 lines match.
  *
- *   node tools/verify-release.mjs --tag brain-v1.0.0 [--repo owner/ultimate-brain-skills]
+ *   node tools/verify-release.mjs --tag brain-v1.0.0 [--repo owner/sentina-pcs-skills]
  */
 import { execFileSync } from "node:child_process";
 import { mkdir, mkdtemp, readdir, readFile } from "node:fs/promises";
