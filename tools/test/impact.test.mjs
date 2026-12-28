@@ -14,6 +14,14 @@ test("each value passes when it holds", () => {
   assert.equal(check("Brain impact: coordinated\nProduct: https://github.com/owner/ultimate-brain/pull/7", []), null);
 });
 
+test("coordinated takes the product's repository under its old name and its new one, and no other", () => {
+  const linked = (path) => check(`Brain impact: coordinated\nProduct: https://github.com/owner/${path}`, skillChange);
+  for (const name of ["ultimate-brain", "sentina-pcs"]) for (const kind of ["issues", "pull"]) assert.equal(linked(`${name}/${kind}/7`), null, `${name} ${kind}`);
+  for (const other of ["sentina-pcs-skills/pull/7", "ultimate-brain-skills/pull/7", "sentina/pull/7", "sentina-pcs/tree/7", "sentina-pcs/pull/7/files"]) {
+    assert.match(linked(other), /without a `Product: https:\/\/github\.com\/<owner>\/\(ultimate-brain\|sentina-pcs\)\//, other);
+  }
+});
+
 test("none fails on an operational change, including renames out of brain/ and deletions", () => {
   assert.match(check("Brain impact: none", skillChange), /declared none/);
   assert.match(check("Brain impact: none", ["snapshot.config.json"]), /declared none/);

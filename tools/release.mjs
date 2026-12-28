@@ -16,6 +16,7 @@ import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
+import { assetIn } from "./lib/addresses.mjs";
 import { ROOT, loadSchema, parseArgs, repositoryUrl, run } from "./lib/cli.mjs";
 import { git, gitOk } from "./lib/git.mjs";
 import { prepareRelease, productReleaseProblems, productTag, productTagFacts, productTagRefusal, releaseRefusal, snapshotDifference, tagVersion, TAG_PREFIX } from "./lib/release.mjs";
@@ -47,11 +48,11 @@ function publishedRelease(tag) {
   }
 }
 
-async function waitForRelease(tag, asset, seconds) {
+async function waitForRelease(tag, version, seconds) {
   const deadline = Date.now() + seconds * 1000;
   for (;;) {
     const release = publishedRelease(tag);
-    if (release?.assets.includes(asset) || Date.now() >= deadline) return release;
+    if ((release !== null && assetIn(release.assets, version) !== null) || Date.now() >= deadline) return release;
     await new Promise((resolve) => setTimeout(resolve, 15_000));
   }
 }
@@ -71,11 +72,11 @@ async function verifyProductRelease({ tag, sha, product, args }) {
     return;
   }
   const seconds = args.wait === undefined ? 600 : Number(args.wait);
-  const name = `ultimate-brain-skills-${version}.tar.gz`;
-  const release = await waitForRelease(tag, name, seconds);
+  const release = await waitForRelease(tag, version, seconds);
   if (release === null) throw new Error(`no release for ${tag} after ${seconds}s. Nothing was created; finish it from the product with: node scripts/release.mjs ${product.version} --publish-skills`);
+  const name = assetIn(release.assets, version);
   let asset = null;
-  if (release.assets.includes(name)) {
+  if (name !== null) {
     const download = join(work, "download");
     const released = join(work, "released");
     gh(["release", "download", tag, "--repo", repo(), "--pattern", name, "--dir", download]);

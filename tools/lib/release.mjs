@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { readdir, readFile } from "node:fs/promises";
 import { join, relative } from "node:path";
 
+import { assetIn, assetNames } from "./addresses.mjs";
 import { git, gitOk } from "./git.mjs";
 import { compareVersions, parseVersion } from "./semver.mjs";
 import { buildSnapshot, sha256, validateSnapshot, writeSnapshot } from "./snapshot.mjs";
@@ -141,8 +142,8 @@ export function productReleaseProblems({ tag, product, release, built, asset }) 
   if (notes.integrity !== built.integrity) problems.push(`the notes' Integrity line isn't ${built.integrity}, the integrity of brain/ at the tag`);
   if (notes.cli !== built.cli) problems.push(`the notes' CLI line isn't ${built.cli}, the range at the tag`);
   if (release.prerelease !== version.includes("-")) problems.push(release.prerelease ? `${version} is marked a prerelease` : `${version} isn't marked a prerelease`);
-  const name = `ultimate-brain-skills-${version}.tar.gz`;
-  if (asset === null) return [...problems, `the release has no asset ${name}`];
+  if (asset === null) return [...problems, `the release has no asset ${assetNames(version).join(" or ")}`];
+  const name = assetIn(release.assets, version);
   if (notes.tarball !== asset.sha256) problems.push(`the notes' Tarball-SHA256 line doesn't match ${name} (${asset.sha256})`);
   if (asset.invalid !== null) problems.push(`${name} is not a valid snapshot (${asset.invalid})`);
   else {
