@@ -11,7 +11,7 @@ How to read one meeting's minutes and decide what becomes a note, what becomes a
 
 ## What an Area tracks (decision 0061)
 
-An area note may hold a `track` list: 1 to 8 short lowercase phrases naming the kinds of thing worth extracting in that Area (`[budget, deadlines, scope changes, risks]`), set in setup's seeding preview or when the user asks ("in Clients, also track renewals"). Absent, the generic rules below apply alone.
+An area note may hold a `track` list: 1 to 8 short lowercase phrases naming the kinds of thing worth extracting in that Area (`[budget, deadlines, scope changes, risks]`), set in the map of setup or when the user asks ("in Clients, also track renewals"). Absent, the generic rules below apply alone.
 
 - **Which list:** the `track` of the Area the input is placed in: its project's `area`, or the Area the user or the row named. An input placed in several Areas uses each one's list for the items about it. A Domain or project has no list of its own.
 - **How it is used:** when you choose what to extract within the budget ("Earn every note", below), favour the items that match a tracked kind: when the budget forces a choice, a tracked kind goes first, and a fact of a tracked kind (a budget, a deadline) is kept as a fact on its subject rather than left in the body. The generic kinds still apply; the list adds weight, it never removes one.
@@ -50,7 +50,7 @@ Read each line for what it says, never for the heading it sits under (one except
 | Something a later document, meeting or answer can settle: "Is the Q3 budget confirmed?", "Who owns the mobile app?" | a **question** note, when it matters beyond the input; also a task only when its line carries `Track: Waiting On —` or the user says "track it" ([track.md](track.md)) |
 | A risk or concern: "the vendor may miss the deadline" | a question note with `kind: risk`; also a task only in the same two ways |
 | The owner's own explicit to-do: "I'll send Globex the revised quote", "can you send me the plan by Friday?" asked of the owner | a **task** (Tasks module on); with Tasks off, a line in the meeting's `## Action items` (or the report's list for another source). **Never a question** |
-| Someone else's commitment: "Dana will share the contract" | a line in `## Action items` (`action — Dana — due`). A **Waiting On** task only when the item carries `Track: Waiting On —` (selection.md §6); never add the token. **Never a question** |
+| Someone else's commitment: "Dana will share the contract" | a line in `## Action items` (`action — Dana — due`). A **Waiting On** task only when the item carries `Track: Waiting On —` (selection.md §6); never add the token. **Never a question,** unless it states a day and the user says yes to being asked whether it happened ([track.md](track.md), "A dated expectation") |
 | An ambiguous owner, "needs clarification", or a tentative idea: "we could try a pilot", "should we check the invoice?" with no one taking it on | **nothing**: no task, no question. Name it under the report's Check |
 
 So an Open questions section that reads "[s1.i5] I'll draft the onboarding checklist" yields one task (from item `s1.i5`), and "[s1.i6] Is the onboarding budget approved?" yields one question. A line already in the brain as a question is never turned into a task by a re-read ("Re-reads", below); the to-do tidy ([todo-tidy.md](todo-tidy.md)) converts those, after the user's yes.
@@ -70,7 +70,7 @@ Minutes follow the table above. For other sources (references/sources.md) there 
 
 What the brain learned from an input, an idea, a method or a definition, is a **learned Document**: a `reference` note with `origin: learned` (there is no `concept` type since 0.9.1; `note new` refuses it).
 - `title`: the idea's name ("Blue-green deploys"); `frontmatter`: `origin: learned`, `summary` (one line: what it is), `sources: [<the input's source or meeting id>]`, and `area`, `projects` or `tags` from what it is about;
-- body: the explanation in your own words, short, every figure and name as stated; `^[inferred]` on what the input implies but doesn't say;
+- body: the explanation in your own words, short, every name as stated and every figure with its stated value; `^[inferred]` on what the input implies but doesn't say;
 - it is a draft like any new note: it goes in its part's `review_notes`. It is written whether or not the Documents module is on: with it off, it stays in Git and in `brain query`, unpublished;
 - one per idea: an idea the brain already has a learned Document for (search `brain query --candidates "<the idea>" --types reference`, and read the candidate with `brain query --read`) gets an `add_to_note` (or `update_body`) on it, never a second one;
 - never for something the user asked to keep (that is `whole` below, or a checked row), nor for a decision, a question or a fact.
@@ -130,7 +130,7 @@ When the user answers a pre-check question with content (a ruling, a correction,
 
 Answers that only fix the input (a date, attendees, which spellings are one person) are not rulings: use them directly, with no source note.
 
-## The decision gate (AGENTS.md rule 6)
+## The decision gate (AGENTS.md, Decision gate)
 
 - **"(tentative)" does not lower a decision below the gate.** It only sets `assessment: provisional`. A tentative launch date passes the gate; a tentative routine ("send drafts on Fridays") does not, because routines never do.
 - **A decision that changes a fact gets both:** the decision note and an `update_fact` for the fact ("launch on 15 Feb 2027" → `launch_date` 2027-02 → 2027-02-15).
@@ -144,16 +144,17 @@ A decision gets its own note only when at least one of these holds:
 - it would be **surprising without context** later ("why are we on Supabase?");
 - it is a **real trade-off** between alternatives that were discussed.
 
-Anything smaller ("send the deck on Friday", "use the blue logo") stays a line in the meeting's `## Decisions` section. A decision marked "(tentative)" in the minutes gets `assessment: provisional`. A firm one gets `accepted`. A decision that reverses an earlier decision note becomes a new decision note plus a `supersede` proposal; never edit the old one.
+Anything smaller ("use the blue logo", "keep the old name for now") stays a line in the meeting's `## Decisions` section; without a meeting (a chat, an email, a document), propose a dated line on its project: an `add_to_note` with `content` `- <YYYY-MM-DD>: <what was decided>`, and its source and passages as for any proposal. A to-do ("send the deck on Friday") is no decision: it goes where the to-dos of the table above go, never on a project note. The project's page in Notion doesn't show that line. A decision marked "(tentative)" in the minutes gets `assessment: provisional`. A firm one gets `accepted`. A decision that reverses an earlier decision note becomes a new decision note plus a `supersede` proposal; never edit the old one.
 
 ## Facts: change, new, or contradiction
 
 Compare each fact with the loaded notes' current `facts`, as step 5's `brain query --read` returned them (a fact the read left out is not there: it is not compared, proposed against or mentioned):
-- **Same value:** nothing to do.
+- **Same value:** nothing to do, unless the source gives a last day the note's entry doesn't hold: then an `update_fact` with the same value as `after` and that day as `expires` (below).
 - **The minutes state a new value as a change** ("launch moves to February"): `update_fact`, with `after` copied verbatim and `from` = the meeting date (the CLI fills `before`).
 - **No current value:** `update_fact` without `before`. If the field is held only as `contested` entries, the CLI sets `before` to them and the item is asked on its own. Send no `unsure` or `repeat` on it: they are only for folded items.
 - **The minutes disagree without saying it changed** (e.g. "budget is 70k" while the note says 80k and nobody said it was cut): `contradiction`. The user decides which is true.
 - **It may be the same thing in other words** (a role written "Product lead" where the note says "Product Manager"): ask in the pre-check whether it changed. Without an answer, leave it out rather than raise a `contradiction`.
+- **The source says up to which day the value holds** ("the price holds until 31 March 2027"): add `expires: 2027-03-31` to its timeline entry or its proposal, and name the day in the proposal's title and in its part. Only a day the source states: never from a month, a length of time or your own guess, and never ask for one.
 
 Fact keys are lowercase `snake_case` and stable: `launch_date`, `budget`, `deadline`, `owner`, `role`. Reuse an existing key before inventing one. Dates use `YYYY-MM-DD`, months use `YYYY-MM`. Money keeps its unit (`95000 EUR`).
 
@@ -163,11 +164,11 @@ Fact keys are lowercase `snake_case` and stable: `launch_date`, `budget`, `deadl
 - **New person:** create a person note with `title` = their full name as written, `aliases` = the short forms used, `org` if the minutes name their organization and it has a note, `facts.role` + a matching timeline entry only when the role is stated, and `sources` = the meeting. Their note lists the project in `projects`; also propose `add_link` to add them to the project's `people`, because the project note is an existing note. When the dry run skips the new note as `WITHHELD_MATCH`, the person already exists and the brain withholds their name until a cleanup is done: link the `existing` id instead (SKILL.md step 7.2).
 - **Same name, different person, or one name matching two people:** stop and ask (SKILL.md stop conditions).
 
-## Subject boundary and verbatim (AGENTS.md rule 4)
+## Subject boundary and verbatim (AGENTS.md, Keep claims attached to their subject)
 
 - Every claim stays on the note of the thing it is about. Carlos's new role goes on Carlos, not on the project. A client's budget goes on the project, not on the client contact.
-- **Find it, then write it** (decision 0140 §2): before you write a number, a date or a quote, find it in the source, and write it as the source does. A value you worked out (a sum, a difference, a share) carries `^[inferred]`.
-- Copy names, numbers, dates and quotes exactly as written. "February 2027" stays "February 2027" in prose; in `facts`, convert only to the schema's form (`2027-02`) and keep the prose verbatim.
+- **Find it, then write it** (decision 0140 §2): before you write a number, a date or a quote, find it in the source, and keep its value, and a quote's words, as the source has them. A value you worked out (a sum, a difference, a share) carries `^[inferred]`.
+- Copy names and quotes exactly as written, and keep the values of numbers and dates. The words with a value are in the note's language ([writing.md](../../brain-query/references/writing.md), "Its language"): "February 2027" is "febrero de 2027" in a Spanish note's prose, and stays "February 2027" inside a quote. Only in `facts`, convert it to the schema's form (`2027-02`).
 - Never merge two statements into one claim, and never extend a statement beyond what was said: each claim must trace to the words of its source. What you conclude from two statements is a separate sentence marked `^[inferred]`.
 
 ### A quote the CLI can't find in its passage
@@ -214,12 +215,12 @@ No other `^[...]` markers. Prefer leaving an inference out over marking it.
   Link people and notes with relative Markdown links (decision 0002), e.g. `[Maria López](../people/maria-lopez.md)`.
 - **Decision:** `## Decision`, `## Context`, `## Consequences`, `## Sources` (a link to the meeting note).
 - **Question:** one or two sentences on what is open and why it matters, with a link to the meeting.
-- **Person:** one or two sentences on who they are in relation to the work. Volatile status ("currently on leave") is dated or left out (AGENTS.md rule 7).
+- **Person:** one or two sentences on who they are in relation to the work. Volatile status ("currently on leave") is dated or left out (AGENTS.md, Dated, not "current").
 
 ## Summaries
 
 Every new note needs a `summary` of at most 200 characters, written so someone scanning `index.md` can tell what it is: "Acme moves the website launch to 15 Feb 2027 to fit the new CMS." It is not "Decision about the launch."
 
-## Earn every note (AGENTS.md rule 5)
+## Earn every note (AGENTS.md, Earn every note)
 
 Small talk, status updates with no change, and anything already in the brain with the same value produce nothing. A run that creates only the source and the meeting note is a good run.

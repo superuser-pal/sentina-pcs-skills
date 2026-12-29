@@ -24,14 +24,14 @@ Start `brain-reader` with a **fresh context window**, never a fork of this conve
 - the never lines of the rule an item came in under, when there is one;
 - the notes of step 2, as `brain query` returned them, never a file of the brain;
 - the owner's name and aliases, and the Area's `track` list when it has one;
-- these rules, in the prompt itself: keep every statement on the thing it is about; copy names, numbers, dates and quotes exactly as written, and give the place of each (the heading, page or paragraph); say what is inferred or unclear; never guess a pronoun; for a document, mark each statement `fact`, `conclusion` or `recommendation` ([extraction.md](extraction.md), "Whose claim it is").
+- these rules, in the prompt itself: keep every statement on the thing it is about; copy names and quotes exactly as written, keep the values of numbers and dates, and give the place of each (the heading, page or paragraph); say what is inferred or unclear; never guess a pronoun; for a document, mark each statement `fact`, `conclusion` or `recommendation` ([extraction.md](extraction.md), "Whose claim it is").
 
 ## What it returns
 
 Per input, named by its path or key, and no commands:
 - whether it read the text, and for a pulled item, whether a never line matches it;
 - the statements by subject, each with its place and, for a document, its `stance`;
-- the names, dates and figures as stated;
+- the names as stated, and the values of the dates and figures;
 - the follow-ups, each sorted as work, a decision only the user can make, or an idea;
 - what to look up next (a name with no note, a decision the text seems to reverse).
 

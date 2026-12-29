@@ -11,10 +11,12 @@ With `settings.publish: ask`, ask before step 2: a no needs no pull.
 
 **`LOCAL` in `skipped`:** the user keeps that note on this computer. Nothing to do, and never send it another way (brain-apply references/local-note.md).
 
+**`LINKS_WAITING` in `skipped`:** the page What your brain knows waits for the pages this render creates. Record those, then `--pending` gives it: [key-context-page.md](key-context-page.md). `EDITED_IN_NOTION` there is an edit on that page to show in a session.
+
 **Renders without a plan.** Three, and no other:
 - `--preview`: to look at or show what would be sent. Its payloads are never written to Notion.
-- `--pending <render.json>`: the pending relations of an earlier render of this publication, from the saved `data` of its reply, not the whole reply. Repeat with each new reply's `data` until none is left. `--changed --plan <plan.json>` again does the same.
-- `--first`: the brain's first publication, while nothing of it is in Notion (brain-setup's seeding).
+- `--pending <render.json>`: the pending relations, and a page skipped `LINKS_WAITING`, of an earlier render of this publication, from the file its `--output` saved. Repeat, each with its own new `--output`, until none is left. `--changed --plan <plan.json>` again does the same.
+- `--first`: the brain's first publication, while nothing of it is in Notion (the map of brain-setup).
 
 **Never edit `plan.json` or `snapshot.json`.** What a run decides about an item is an option of `sync apply` (`--verified`, `--hold`: accepted-wording.md step 5).
 
