@@ -2,6 +2,8 @@
 
 spec/connected-workflows.md §6, §8–§10. Through the Notion MCP. Page ids are UUIDs (with or without dashes). Never write to a page beyond what a step names. A skill named here that this folder doesn't have (brain-sync, brain-ingest, brain-apply) is read in the brain's own `.agents/skills/` (every command's reply gives the brain's path, `brain`).
 
+**In a Spanish space** (`notion.language` is `es`), the names here are the English ones: every query and write takes the space's own, from `names` in `brain sync properties` (for Tasks, the mapped ones).
+
 ## The snapshot (input to `reconcile`)
 
 Read Notion and the folder, then pass:
@@ -25,7 +27,7 @@ Read Notion and the folder, then pass:
 - `artifacts`: for each artifact whose `location.path` still exists in the folder, the hash of its bytes: `shasum -a 256 <file>`, written `sha256:<hex>`. Leave out a missing file.
 - `marked`: the ids of open `mark_original` operations whose issue already has the comment "Tracked in Notion: <link>" (check with `gh issue view <n> --repo <owner/name> --comments` or `glab issue view`). Leave it out when there are none.
 
-The reply: `routine` (changes it made: list them in the report in one line, "Notion status taken for 2 tasks"), `needs_you` (the questions), `busy` (operations another live session holds: leave them), `ops` (the operations to run now, in order), and in a Factory `open_tasks` (factory.md, "A session").
+The reply: `routine` (changes it made: list them in the report in one line, "Notion status taken for 2 tasks"), `needs_you` (the questions), `busy` (operations another live session holds: leave them), `ops` (the operations to run now, in order), and in a Factory `open_tasks` (factory.md, "A session"). Say each `UNKNOWN_OPTION` of its `warnings` as it comes.
 
 ## Operations
 
@@ -42,12 +44,12 @@ Never drop an operation yourself: only the user's "drop" does (`--state dropped`
 **`create_task`** (target `wi-`):
 1. **Look up first, before every attempt** (a retry too: a call that timed out may still have created the page): query the Tasks database for Brain ID = the item's id. A hit means an earlier attempt created it: use that page (`done --page <it>`), never a second one.
 2. Otherwise `brain workflow render <wf> --item <wi>`. `payload` is in the form of `brain sync tasks` (`database_id`, `properties` with each property's `type` and `value`, `pending_relations`): create the page in that database with those properties, typed as given. Leave out `pending_relations` (they are pages that don't exist yet).
-3. Write the **Work record** toggle (below) with `toggle.markdown`.
+3. Write the Work record toggle (below), named `toggle.heading`, with `toggle.markdown`.
 
 **`update_task`** (target `wi-`): set the payload's `title` and `status` on `item.notion.page` (the property names and status type from `brain workflow render <wf> --item <wi>`'s `properties`), and `Brain ID` when the payload has `brain_id`. A render property with `"mode": "if_empty"` (a taken task's Brain ID; the Area of an item moved to a Factory) is written only while the page's property is empty: read it first, and leave a value the user set. Then refresh the Work record toggle with that render's `toggle.markdown`.
 
 **`publish_artifact`** (target `art-`), spec §6.3:
-1. If the artifact has no `note`, write it with `brain note new`, **commit it** (`git add -A && git commit -m "workflow: note for <art>"`), then `artifact put` with `{ "id", "note": "<new id>" }` and the artifact's current `rev`. Every `brain workflow` command refuses a brain with uncommitted changes (`DIRTY_TREE`), so commit each brain write you make outside `brain workflow` before the next one:
+1. If the artifact has no `note`, first read `<brain path>/.agents/write-path.md` (`brain`, in every command's reply): the rules for every write there. Then write the note with `brain note new`, **commit it** (`git add -A && git commit -m "workflow: note for <art>"`), then `artifact put` with `{ "id", "note": "<new id>" }` and the artifact's current `rev`. Every `brain workflow` command refuses a brain with uncommitted changes (`DIRTY_TREE`), so commit each brain write you make outside `brain workflow` before the next one:
    - `decision`: a `decision` note with `workflow: { "id": "<wf>", "artifact": "<art>" }` (the CLI writes it `reviewed`: the user approved it, so it gets its page), `date` the approval date, `projects: [<prj>]` for a Project destination or `area` for an Area (a Factory counts as its Project when it has exactly one, else as its Area), no `sources`; body `## Decision`, `## Context`, `## Consequences` from the artifact, and `## Sources` naming its location.
    - any other category: a `reference` note with `origin: workflow`, `workflow: { "id": "<wf>", "artifact": "<art>" }`, the same placement, no `sources`, and no `lifecycle` (the CLI writes it `reviewed` and refuses one in the input); the summary is the artifact's first sentence (at most 200 characters); the body is the file's text (a text artifact), or `File: <name> (<size>)` and its link (a binary one). A binary file with a `location.path` is also attached to the Document page through the MCP's file upload; with no upload available, fail the operation with `upload_unsupported` and ask the user for a URL.
    - the `note new` input for that Document, for example: `{ "notes": [{ "type": "reference", "title": "Workshop agenda", "frontmatter": { "summary": "<first sentence>", "origin": "workflow", "workflow": { "id": "wf-…", "artifact": "art-…" }, "area": "area-…" }, "body": "<the file's text>" }] }` (`"projects": ["prj-…"]` instead of `area` for a Project). Its `NO_SOURCES` warning is expected;
@@ -59,7 +61,7 @@ Never drop an operation yourself: only the user's "drop" does (`--state dropped`
 
 ## The toggles
 
-**Work record** (on a task page), **Workflow** (on the destination page): find the toggle heading with that exact name and replace its children; if the page has none, append the toggle heading at the end of the page, whatever other toggles it has. Write through the block API, as brain-ingest's references/notion.md "Writing a section through the MCP" describes, each block call as brain-sync's references/writes.md, "Writing a block", says; never through the Markdown page update, which flattens toggles. On a **Project** page with no toggle headings at all, first append empty "Brief" and "Decision log" toggle headings, so the next render can fill them. Everything outside the toggle is the user's.
+**Work record** (on a task page) and **Workflow** (on the destination page). Take the name from the command, never from here: `render`'s `toggle.heading` and `summary`'s `heading` are the space's own (`Registro de trabajo` and `Flujo de trabajo` in a Spanish space). Find the toggle heading with that exact name and replace its children; if the page has none, append the toggle heading at the end of the page, whatever other toggles it has. Write through the block API, as brain-ingest's references/notion.md "Writing a section through the MCP" describes, each block call as brain-sync's references/writes.md, "Writing a block", says; never through the Markdown page update, which flattens toggles. On a **Project** page with no toggle headings at all, first append empty "Brief" and "Decision log" toggle headings ("Resumen del proyecto" and "Registro de decisiones" when `brain.json` has `notion.language: "es"`), so the next render can fill them. Everything outside the toggle is the user's.
 
 `render`'s `toggle.markdown` and `summary`'s `markdown` are the exact text: write them as they are. Refresh an item's Work record after its task operation, and at the end of a run for each item with a page whose progress or criteria changed in the run.
 
