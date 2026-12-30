@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * The `leak` check (spec/skills-delivery.md §10.1): a copy of Ultimate Brain's scripts/leak-check.mjs with this fork's
+ * The `leak` check (spec/skills-delivery.md §10.1): a copy of Sentina PCS's scripts/leak-check.mjs with this fork's
  * allowlist, tools/leak-allow.txt. Flags UUID-like ids and email addresses (other than *.example) in tracked files, and with
  * --staged also the terms of the local denylist ~/.config/ultimate-brain/denylist.
  *
