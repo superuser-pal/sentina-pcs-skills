@@ -12,10 +12,10 @@ Claude Desktop reads the brain through its extension and can save a capture. A c
    Which do I take in? (1, all, none, later)
    ```
 3. **Yes:** it is a file the user named. The yes is to taking it in, not to what comes out of it: its parts are asked as for any input.
-   - `brain inputs list --file "<path>"` ([ledger.md](ledger.md)), then [sources.md](sources.md) steps 1 to 7, with the source as a `document`'s but for `kind`, which is `chat`: key `file:sha256:<hash>`, `file_name`, converter `plain-text`, and the capture's `title`.
+   - `brain inputs list --file '<path>'` (quoted as [ledger.md](ledger.md), "A path in a command", says), then [sources.md](sources.md) steps 1 to 7, with the source as a `document`'s but for `kind`, which is `chat`: its input's `key`, `file_name`, converter `plain-text`, and the capture's `title`.
    - Its body is the line `Captured in Claude Desktop on <D Mon YYYY>.`, an empty line, then the capture's text as it is, without its first lines.
-   - Close its input, then `brain inputs move "claude-desktop/<name>" --json`.
-4. **No:** `brain inputs move "claude-desktop/<name>" --skipped --json`. Nothing enters the brain.
+   - Close its input, then `brain inputs move <input id> --json`.
+4. **No:** `brain inputs move 'claude-desktop/<name>' --skipped --json`, quoted the same way. Nothing enters the brain.
 5. **Later,** or no answer: leave it. It is shown again next time.
 
 **`DESTINATION_TAKEN`:** a file of that name is in `processed/` or `skipped/` already. Leave the capture where it is and tell the user. Never rename it: its name is how Claude Desktop knows it was saved. Other errors are as for the drop folder (sources.md, step 4).

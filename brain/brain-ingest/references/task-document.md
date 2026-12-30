@@ -13,13 +13,14 @@ What a task gathers (the research done for it, the answer to the question it tra
 
 1. **Read the page** through the MCP: its Name, its Project and Area relations, and its body as Markdown (made the v1 text first, by the brain-sync skill's references/notion-markdown.md; its date mentions as the brain-sync skill's references/accepted-wording.md, "Dates in a page's text", says). An empty body has nothing to keep: say so ("nothing to keep on *Check go-live with hosting*"), and clear a ticked box.
 2. **The source** ([cli-inputs.md](cli-inputs.md) §1b, "A task page"): key `notion:<task page id>`, `kind: task`, title the task's Name, body the page body **word for word** (the properties are not part of it), `area` and `projects` the task's Area and Project mapped to the brain's notes by their `notion` (a page the brain doesn't know is left out; a `task_documents` item already gives them). No `notion`, no `digest`, no `only_keep`: the page is the task's, in Tasks, and has no Inbox row.
+   The `summary` of the source, and of the Document below, is your sentence: in the language of a note, whatever the page's own ([writing.md](../../brain-query/references/writing.md), "Its language").
 3. **The Document,** in the same `note new` batch: `origin: whole`, `sources` exactly the task source, its body the source's body byte for byte, and:
    - `area` and `projects` the source's;
    - `question`: the question the task tracks, when there is one: the open or answered question whose `task` is this page (the `task_documents` item's `question`, or in the session the entry of `brain sync tracked` with this `page_id`);
    - its title the task's Name. The CLI writes it `reviewed`: it is the user's own text, not the brain's claim.
 
    In Notion the Documents row's **Task** relation points back to the task when it is published (Tasks off: no relation).
-4. **Publish** the Document behind a current pull (brain-sync references/publishing.md): `brain sync render --changed --plan <plan.json>`, MCP, `sync record`. Then untick Document asked on the task through the MCP. Nothing else of the task is read or changed: its status, due date and relations stay the user's.
+4. **Publish** the Document behind a current pull (brain-sync references/publishing.md): `brain sync render --changed --plan <plan.json>`, MCP, `sync record`. Then untick Document asked (its mapped name) on the task through the MCP. Nothing else of the task is read or changed: its status, due date and relations stay the user's.
 
 ## Kept again
 

@@ -1,6 +1,10 @@
-# "Show my key layer"
+# "Show my key context", «muestra lo esencial»
 
-The key layer is the small part of the brain that every context pack and Claude Desktop start from: the user's rules, the memories that hold everywhere, the current Areas and projects, and the people on them. New material never enters it by itself.
+"Show my key layer", its earlier name, asks for the same. Say key context.
+
+The Spanish phrase means the key context only on its own. With a subject («muestra lo esencial de Acme») it is a question: answer it from the notes.
+
+The key context is the small part of the brain that every context pack and Claude Desktop start from: the user's rules, the memories that hold everywhere, the current Areas and projects, and the people on them. New material never enters it by itself.
 
 1. `brain recall --key-layer --brain <brain> --json`, in the brain repo. Show it **whole**, in its order: the rules, the memories, the Areas, the projects, the people. Say how many are `withheld`, never which.
 2. **Then what the checks found,** each `text` as it is, numbered. With none, say so in one line.
@@ -28,3 +32,5 @@ The key layer is the small part of the brain that every context pack and Claude 
 The title is in `brain query --read <mem-id> --json`; the check gives only the text. Approve the returned `prp-` id with `brain apply`, then commit and push, all as memory.md §3.3 says, with the message `memory: still true: <title>`. The check is then quiet for 180 days.
 
 The list is for this chat: never save it or send it to Notion.
+
+**The page "What your brain knows"** («Lo que sabe tu cerebro») is the same selection in Notion, written by the program, without the memories. When the user asks what is on it, where it is, or to change it: brain-sync references/key-context-page.md.

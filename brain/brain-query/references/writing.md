@@ -4,9 +4,13 @@ Text the brain saves, or that someone else reads, follows this page: a note's su
 
 It lives in brain-query because every brain and every linked folder has brain-query; any skill that writes for people links here.
 
+## Its language
+
+A review, a report, an Area's read, minutes, a proposal's title and reason, a question and a task are in the language you answer in, also inside a file for `brain`. A note, a source's `summary` and `digest`, and the text a proposal puts into one, are in the language of the `Language:` line of the brain's `AGENTS.md`; with no such line, in the one you answer in. The language the source is written in doesn't change it: an English document taken into a Spanish brain gets a Spanish summary and digest, and its body, title, names and quotes stay as they are. So does what the user wrote in Notion. Only the value of a figure or a date stays: the words with it are translated, so "delivery in six weeks from 3 March" becomes "entrega en seis semanas desde el 3 de marzo". Inside a quote or a name nothing is translated. A fixed line or mark that a skill gives in English is said as [words-es.md](words-es.md) has it when you answer in Spanish. Keys, options, ids, paths and log lines stay as they are.
+
 ## What stays as it is
 
-- Facts, names, numbers, dates and quotes. A quote is copied exactly, even when it has these patterns.
+- Facts, names, quotes, and the values of numbers and dates. A quote is copied exactly, even when it has these patterns.
 - Wording the user wrote or accepted: it is applied as they wrote it.
 - Text the CLI renders and the skill shows exactly as returned.
 - A format the skill defines: its headings, fixed labels and line shapes win over this page.
